@@ -49,6 +49,16 @@ jobs:
               bot = me.get('result') or {}
               print('  this token belongs to: @%s (id=%s)' % (bot.get('username'), bot.get('id')))
 
+              chat = api(token, 'getChat', {'chat_id': CHANNEL})
+              print('  getChat: %s%s' % (
+                  'ok' if chat.get('ok') else 'failed',
+                  '' if chat.get('ok') else ' (' + str(chat.get('description') or 'unknown')[:120] + ')'))
+              cnt = api(token, 'getChatMemberCount', {'chat_id': CHANNEL})
+              if cnt.get('ok'):
+                  print('  members in channel: %s' % cnt.get('result'))
+              else:
+                  print('  getChatMemberCount failed:', str(cnt.get('description') or 'unknown')[:120])
+
               res = api(token, 'getChatAdministrators', {'chat_id': CHANNEL})
               if not res.get('ok'):
                   print('  getChatAdministrators failed:', (res.get('description') or 'unknown')[:160])
@@ -59,8 +69,9 @@ jobs:
               print('  administrators of %s: %d' % (CHANNEL, len(rows)))
               for a in rows:
                   u = a.get('user') or {}
-                  flags = [k for k, v in a.items() if k != 'user' and v is True]
-                  print('    - @%s | id=%s | %s | %s' % (
+                  flags = [k for k, v in a.items() if k not in ('user', 'status') and v is True]
+                  print('    - @%s | id=%s | %s | status=%s | %s' % (
                       u.get('username') or '?', u.get('id'),
-                      (u.get('first_name') or ''), ','.join(flags) or '-'))
+                      (u.get('first_name') or ''), a.get('status'),
+                      ','.join(flags) or '-'))
           PY
