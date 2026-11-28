@@ -1,0 +1,29 @@
+name: GSC URL Inspection
+
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: 'URL через запятую (пусто = список по умолчанию)'
+        type: string
+        required: false
+        default: ''
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install PyJWT requests
+      - name: Inspect URL indexing status
+        env:
+          GA_KEY: ${{ secrets.GA_SERVICE_KEY }}
+          GSC_SITE: sc-domain:uriy-as.org
+          INPUT_URLS: ${{ inputs.urls }}
+        run: |
+          if [ -n "$INPUT_URLS" ]; then export GSC_URLS="$INPUT_URLS"; fi
+          printf '%s' "$GA_KEY" > /tmp/ga-key.json
+          python .github/scripts/gsc_inspect.py /tmp/ga-key.json
