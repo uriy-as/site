@@ -81,6 +81,16 @@ jobs:
                       (u.get('first_name') or ''), a.get('status'),
                       ','.join(flags) or '-'))
 
+          print('=== fallback bot check ===')
+          fb = api(os.environ.get('KEY') or '', 'getChatMember',
+                   {'chat_id': CHANNEL, 'user_id': '8308743016'})
+          if fb.get('ok'):
+              st = fb.get('result') or {}
+              print('  @NevWebStudio_bot status = %s | can_post_messages = %s | can_manage_chat = %s' % (
+                  st.get('status'), st.get('can_post_messages'), st.get('can_manage_chat')))
+          else:
+              print('  getChatMember failed:', str(fb.get('description') or 'unknown')[:160])
+
           if (os.environ.get('TEST') or '') == '1':
               print('=== TEST POST (sent + deleted) ===')
               token = os.environ.get('KEY') or ''
