@@ -2,6 +2,11 @@ name: TG Channel Admins
 
 on:
   workflow_dispatch:
+    inputs:
+      test:
+        description: 'Отправить тестовый пост новым ботом и сразу удалить'
+        type: boolean
+        default: false
 
 jobs:
   admins:
@@ -11,6 +16,7 @@ jobs:
         env:
           KEY: ${{ secrets.TELEGRAM_TOKEN }}
           CHAN_KEY: ${{ secrets.TELEGRAM_CHANNEL_TOKEN }}
+          TEST: ${{ inputs.test == true && '1' || '' }}
         run: |
           python3 - <<'PY'
           import json, os, urllib.request, urllib.parse, urllib.error
@@ -74,4 +80,24 @@ jobs:
                       u.get('username') or '?', u.get('id'),
                       (u.get('first_name') or ''), a.get('status'),
                       ','.join(flags) or '-'))
+
+          if (os.environ.get('TEST') or '') == '1':
+              print('=== TEST POST (sent + deleted) ===')
+              token = os.environ.get('KEY') or ''
+              if not token:
+                  print('  TELEGRAM_TOKEN is empty, skip')
+              else:
+                  msg = ('\U0001f9e0 Тест публикации: бот @NevChatAI_bot подключён к каналу.\n'
+                         'Проверка связи — сообщение будет удалено.')
+                  r = api(token, 'sendMessage', {'chat_id': CHANNEL, 'text': msg})
+                  if not r.get('ok'):
+                      print('  sendMessage FAILED:', str(r.get('description') or 'unknown')[:160])
+                  else:
+                      mid = (r.get('result') or {}).get('message_id')
+                      print('  sendMessage ok, message_id =', mid)
+                      d = api(token, 'deleteMessage', {'chat_id': CHANNEL, 'message_id': str(mid)})
+                      if d.get('ok'):
+                          print('  deleteMessage ok')
+                      else:
+                          print('  deleteMessage FAILED:', str(d.get('description') or 'unknown')[:160])
           PY
