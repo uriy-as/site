@@ -1,0 +1,66 @@
+name: TG Channel Admins
+
+on:
+  workflow_dispatch:
+
+jobs:
+  admins:
+    runs-on: ubuntu-latest
+    steps:
+      - name: List channel administrators
+        env:
+          KEY: ${{ secrets.TELEGRAM_TOKEN }}
+          CHAN_KEY: ${{ secrets.TELEGRAM_CHANNEL_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.parse, urllib.error
+
+          CHANNEL = '@webstudio_chanel'
+
+          def api(token, method, params=None):
+              """Call Telegram Bot API. Never prints the URL (it contains the token)."""
+              url = 'https://api.telegram.org/bot%s/%s' % (token, method)
+              if params:
+                  url += '?' + urllib.parse.urlencode(params)
+              req = urllib.request.Request(url, headers={'User-Agent': 'tg-admins/1.0'})
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      return json.loads(r.read().decode('utf-8', 'replace'))
+              except urllib.error.HTTPError as e:
+                  try:
+                      body = e.read().decode('utf-8', 'replace')
+                      return json.loads(body)
+                  except Exception:
+                      return {'ok': False, 'description': 'HTTP %s' % e.code}
+              except Exception as e:
+                  return {'ok': False, 'description': 'network error (%s)' % type(e).__name__}
+
+          for name, token in (('TELEGRAM_TOKEN', os.environ.get('KEY') or ''),
+                              ('TELEGRAM_CHANNEL_TOKEN', os.environ.get('CHAN_KEY') or '')):
+              print('=== %s ===' % name)
+              if not token:
+                  print('  secret is empty / not set')
+                  continue
+
+              me = api(token, 'getMe')
+              if not me.get('ok'):
+                  print('  getMe failed:', (me.get('description') or 'unknown')[:160])
+                  continue
+              bot = me.get('result') or {}
+              print('  this token belongs to: @%s (id=%s)' % (bot.get('username'), bot.get('id')))
+
+              res = api(token, 'getChatAdministrators', {'chat_id': CHANNEL})
+              if not res.get('ok'):
+                  print('  getChatAdministrators failed:', (res.get('description') or 'unknown')[:160])
+                  print('  => bot is probably NOT a member / not an admin of', CHANNEL)
+                  continue
+
+              rows = res.get('result') or []
+              print('  administrators of %s: %d' % (CHANNEL, len(rows)))
+              for a in rows:
+                  u = a.get('user') or {}
+                  flags = [k for k, v in a.items() if k != 'user' and v is True]
+                  print('    - @%s | id=%s | %s | %s' % (
+                      u.get('username') or '?', u.get('id'),
+                      (u.get('first_name') or ''), ','.join(flags) or '-'))
+          PY
