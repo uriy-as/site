@@ -74,10 +74,10 @@ jobs:
               print('Missing text/hash in preview response')
               sys.exit(1)
 
-          tokens = [t for t in [KEY, CHANNEL_TOKEN] if t]
+          tokens = [(n, t) for n, t in (('TELEGRAM_TOKEN', KEY), ('TELEGRAM_CHANNEL_TOKEN', CHANNEL_TOKEN)) if t]
           last_err = ''
           sent = False
-          for token in tokens:
+          for tok_name, token in tokens:
               payload = json.dumps({'chat_id': CHANNEL, 'text': text, 'parse_mode': 'HTML'}).encode('utf-8')
               req = urllib.request.Request(
                   f'https://api.telegram.org/bot{token}/sendMessage',
@@ -89,12 +89,15 @@ jobs:
                   with urllib.request.urlopen(req, timeout=30) as r:
                       tg = json.loads(r.read().decode('utf-8', 'replace'))
               except Exception as e:
-                  last_err = str(e)[:300]
+                  last_err = str(e).replace(token, '***')[:300]
+                  print(f'{tok_name} send error:', last_err)
                   continue
               if tg.get('ok'):
                   sent = True
+                  print(f'SENT_VIA {tok_name}')
                   break
-              last_err = str(tg.get('description') or tg)[:300]
+              last_err = str(tg.get('description') or tg).replace(token, '***')[:300]
+              print(f'{tok_name} rejected:', last_err)
 
           if not sent:
               print('SEND FAILED', last_err)
