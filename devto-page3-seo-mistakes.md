@@ -3,7 +3,6 @@ title: 6 SEO Mistakes That Keep Small Business Sites on Page 3 (and the Fix for 
 published: false
 description: Your pages are indexed, impressions show up, clicks don't. These 6 mistakes explain why small business sites sit on page 3 - and each one has a fix you can apply this week.
 tags: seo, webdev, marketing, business
-canonical_url: https://uriy-as.org/en/blog/seo-optimization-guide.html
 ---
 
 Page 3 is the most frustrating place to rank.
