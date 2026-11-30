@@ -74,9 +74,14 @@ def main():
             save_state(state)
         except requests.exceptions.HTTPError as e:
             if e.response is not None and e.response.status_code == 422:
-                print(f"  ALREADY PUBLISHED (422 - skipping): {fname}")
-                state["published"].append(fname)
-                save_state(state)
+                detail = (e.response.text or "")[:400]
+                print(f"  422 for {fname}: {detail}")
+                if "already been taken" in detail or "duplicate" in detail.lower():
+                    print("  -> duplicate, marking as already published")
+                    state["published"].append(fname)
+                    save_state(state)
+                else:
+                    print("  -> NOT marking as published, will retry on next run")
             else:
                 print(f"  ERROR: {e}")
         except Exception as e:
