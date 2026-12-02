@@ -64,6 +64,25 @@ try:
 except:
     total_clones = total_clone_unique = y_clones = y_clone_unique = 0
 
+# Site visits (PythonAnywhere backend)
+site_block = ''
+try:
+    req = urllib.request.Request(
+        'https://astap.pythonanywhere.com/api/stats',
+        headers={'Origin': 'https://uriy-as.org', 'User-Agent': 'daily-stats/1.0'})
+    with urllib.request.urlopen(req, timeout=45) as r:
+        st = json.loads(r.read())
+    today_real = st.get('today_real', 0)
+    site_block = (
+        f'\n\U0001f310 Сайт uriy-as.org:\n'
+        f'  \u2022 Всего: {st.get("total_real", 0)} реальных / {st.get("total_raw", 0)} хитов, '
+        f'{st.get("unique_ips", 0)} IP, {st.get("days_recorded", 0)} дней\n'
+        f'  \u2022 Заявок: {st.get("leads_count", 0)}\n'
+        f'  \u2022 Сегодня: {today_real} реальных визитов'
+    )
+except Exception as e:
+    site_block = f'\n\U0001f310 Сайт: статистика недоступна ({type(e).__name__})'
+
 lines = []
 lines.append(f'\U0001f4ca Статистика за {yesterday}')
 lines.append('')
@@ -76,6 +95,8 @@ lines.append('')
 lines.append(f'\U0001f310 Откуда приходят:{ref_lines}')
 lines.append('')
 lines.append(f'\U0001f4cc Популярные страницы:{content_lines}')
+if site_block:
+    lines.append(site_block)
 
 tg_send('\n'.join(lines))
 

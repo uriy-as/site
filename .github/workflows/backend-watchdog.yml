@@ -1,0 +1,98 @@
+name: Backend Watchdog
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Health check
+        id: health
+        run: |
+          python - <<'EOF'
+          import os, time, urllib.request, urllib.error
+          url = 'https://astap.pythonanywhere.com/api/stats'
+          ok = False
+          last = ''
+          for i in range(3):
+              try:
+                  req = urllib.request.Request(url, headers={
+                      'Origin': 'https://uriy-as.org',
+                      'User-Agent': 'backend-watchdog/1.0'})
+                  with urllib.request.urlopen(req, timeout=45) as r:
+                      if r.status == 200:
+                          ok = True
+                          break
+                  last = 'non-200'
+              except Exception as e:
+                  last = f'{type(e).__name__}: {e}'
+                  print(f'attempt {i+1} failed: {last}')
+              time.sleep(15)
+          print('healthy' if ok else f'unhealthy ({last})')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write(f'healthy={str(ok).lower()}\n')
+          EOF
+
+      - name: Repair (redeploy + reload)
+        if: steps.health.outputs.healthy == 'false'
+        run: pip install requests && python .github/scripts/deploy-flask.py
+        env:
+          PA_USERNAME: ${{ secrets.PA_USERNAME }}
+          PA_PASSWORD: ${{ secrets.PA_PASSWORD }}
+          PA_DOMAIN: Astap.pythonanywhere.com
+          FLASK_FILE: .github/scripts/flask_app.py
+          TG_CHANNEL_TOKEN: ${{ secrets.TELEGRAM_CHANNEL_TOKEN }}
+
+      - name: Verify after repair
+        if: steps.health.outputs.healthy == 'false'
+        run: |
+          python - <<'EOF'
+          import time, urllib.request
+          url = 'https://astap.pythonanywhere.com/api/stats'
+          for i in range(5):
+              try:
+                  req = urllib.request.Request(url, headers={
+                      'Origin': 'https://uriy-as.org',
+                      'User-Agent': 'backend-watchdog/1.0'})
+                  with urllib.request.urlopen(req, timeout=45) as r:
+                      if r.status == 200:
+                          print('repaired OK')
+                          raise SystemExit(0)
+              except SystemExit:
+                  raise
+              except Exception as e:
+                  print(f'verify {i+1} failed: {e}')
+              time.sleep(20)
+          print('STILL UNHEALTHY after repair')
+          raise SystemExit(1)
+          EOF
+
+      - name: Notify about repair
+        if: steps.health.outputs.healthy == 'false'
+        continue-on-error: true
+        run: |
+          python - <<'EOF'
+          import os, json, urllib.request
+          text = ('🔧 <b>Backend Watchdog</b>: PythonAnywhere не отвечал — '
+                  'автоматически выполнен redeploy + reload. Статистика восстановлена.')
+          data = json.dumps({
+              'chat_id': os.environ['ADMIN_CHAT_ID'],
+              'text': text,
+              'parse_mode': 'HTML'}).encode()
+          req = urllib.request.Request(
+              f'https://api.telegram.org/bot{os.environ["TELEGRAM_TOKEN"]}/sendMessage',
+              data=data, headers={'Content-Type': 'application/json'})
+          urllib.request.urlopen(req, timeout=30)
+          print('notified')
+          EOF
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
