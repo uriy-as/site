@@ -30,12 +30,61 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://uriy-as.org/"}, {"@type": "ListItem", "position": 2, "name": "Услуги", "item": "https://uriy-as.org/services.html"}, {"@type": "ListItem", "position": 3, "name": "Интеграция Telegram-бота с CRM: как настроить и что это даёт"}]}
     </script>
-    <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Сколько стоит сделать сайт в Харькове?","acceptedAnswer":{"@type":"Answer","text":"Лендинг — от $250, сайт-визитка — от $350, корпоративный сайт — от $600, интернет-магазин — от $800. Точную цену называем после брифа."}},{"@type":"Question","name":"Сколько времени занимает разработка сайта?","acceptedAnswer":{"@type":"Answer","text":"Лендинг — 5-7 дней, сайт-визитка — 7-10 дней, корпоративный сайт — 2-3 недели, интернет-магазин — 3-6 недель."}},{"@type":"Question","name":"Работаете ли вы дистанционно?","acceptedAnswer":{"@type":"Answer","text":"Да, работаем с клиентами из Харькова и всей Украины дистанционно. Общение в Telegram, договор и оплата онлайн."}},{"@type":"Question","name":"Что входит в сайт под ключ?","acceptedAnswer":{"@type":"Answer","text":"Дизайн, вёрстка, адаптация под мобильные, SEO-база, SSL, хостинг и домен на год, форма заявки, аналитика, обучение и поддержка."}}]}
-    </script>
-    <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://uriy-as.org/"},{"@type":"ListItem","position":2,"name":"Услуги","item":"https://uriy-as.org/services.html"},{"@type":"ListItem","position":3,"name":"Создание сайтов в Харькове"}]}
-    </script>
+    
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Что такое telegram bot crm и зачем это нужно?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Это связка бота с CRM: сообщения клиента автоматически превращаются в контакт, сделку и задачу для менеджера, а вся история переписки сохраняется в карточке клиента. Без неё заявки приходится переносить вручную, и часть теряется."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Как связать Telegram-бота с CRM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Через API CRM и Telegram-бота: бот получает сообщение, формирует контакт и сделку, отправляет их в CRM по API, затем присылает менеджеру уведомление. Возврат статуса и ответов менеджера идёт обратно в чат через webhook или polling."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Сколько стоит интеграция бота с CRM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "От $70 за связку с Google Sheets, от $100 за amoCRM и Kommo, от $110–$120 за Pipedrive и Bitrix24. Полный контур с оплатой, товарами и двусторонней синхронизацией — 8 000–$270."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Какие CRM поддерживаете?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "amoCRM, Kommo CRM, Bitrix24, Pipedrive, а также Google Sheets, Notion и любые системы с открытым API. Если CRM нет — ведём заявки в таблицу с уведомлениями в Telegram, это дешевле и проще."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Что такое telegram lead generation и какую роль играет CRM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lead generation — сбор и квалификация лидов. CRM в этой связке хранит лидов, историю и статусы, а бот квалифицирует и передаёт их. Вместе они дают сквозную воронку: видно, откуда пришёл клиент, как быстро ответили и на каком этапе он сейчас."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Нужно ли менять самого бота под CRM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Обычно нет: добавляется слой передачи данных и правила маппинга полей. Если в CRM есть свои обязательные поля или статусы, корректируем сценарий бота — это входит в работу и не меняет цену для типовых задач."
+      }
+    }
+  ]
+}</script>
     <style>
         .article-hero{padding:140px 0 40px;text-align:center}.article-hero h1{font-size:2rem;margin-bottom:.5rem}
         .article-content{max-width:800px;margin:0 auto;padding-bottom:40px;line-height:1.8;font-size:1.05rem}
@@ -155,6 +204,7 @@
                 <li><a href="/bot-prodazh-telegram.html">Telegram-бот для продаж: 6 сценариев и цены</a></li>
                 <li><a href="/cena-telegram-bota.html">Цены на Telegram-ботов: полный разбор</a></li>
                 <li><a href="/blog/chat-bot-dlya-biznesa-kaysy.html">Чат-боты для бизнеса: примеры и цены</a></li>
+                <li><a href="/telegram-bot-crm.html">Что такое Telegram bot CRM и зачем он нужен</a></li>
                 <li><a href="/services.html">Все услуги студии</a></li>
             </ul>
         </div>
@@ -182,7 +232,7 @@
         <div class="footer__left">
             <a href="/" class="logo"><img src="/images/logo.svg" alt="WebStudio" class="logo__img" loading="lazy"></a>
             <p>&copy; 2026 WebStudio. Все права защищены.</p>
-            <p style="margin-top:8px;font-size:0.85rem;"><a href="https://t.me/NevWebStudio_bot" target="_blank" style="color:var(--accent);">@NevWebStudio_bot</a> — бот ответит на все вопросы</p>
+            <p style="margin-top:8px;font-size:0.85rem;" data-i18n="footer-bot"><a href="https://t.me/uriy_as59" target="_blank" style="color:var(--accent);">@uriy_as59</a> — наш Telegram-канал: кейсы, разборы, задайте вопрос в комментариях</p>
             <p style="margin-top:4px;font-size:0.8rem;"><a href="/privacy.html" style="color:var(--muted);">Политика конфиденциальности</a></p>
             <p style="margin-top:4px;font-size:0.8rem;"><a href="/stats.html" style="color:var(--muted);">Статистика</a></p>
         </div>
