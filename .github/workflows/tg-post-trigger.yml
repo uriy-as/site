@@ -1,5 +1,6 @@
 name: TG Post Trigger
 
+# Schedule re-registered: 2026-12-03 (GitHub cron had gone silent ~18h, 02.12 run skipped)
 on:
   schedule:
     # 08:00 Kyiv (EET, UTC+2). В летнее время (EEST, UTC+3) сработает в 09:00 Kyiv.

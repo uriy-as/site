@@ -1,5 +1,6 @@
 name: Backend Watchdog
 
+# Schedule re-registered: 2026-12-03 (cron had gone silent ~18h)
 on:
   schedule:
     - cron: '*/30 * * * *'

@@ -1,5 +1,6 @@
 name: Daily Stats
 
+# Schedule re-registered: 2026-12-03 (GitHub cron had gone silent ~18h)
 on:
   schedule:
     - cron: '10 8 * * *'
