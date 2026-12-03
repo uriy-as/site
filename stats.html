@@ -28,6 +28,12 @@ h1 { font-size:1.4rem; margin-bottom:4px; color:#333; }
 .status-bar { background:#fff3cd; border:1px solid #ffc107; border-radius:8px; padding:10px 16px; margin-bottom:16px; font-size:0.9rem; display:flex; align-items:center; gap:8px; }
 .status-bar.loading { background:#e8f4fd; border-color:#2196f3; }
 .status-bar.error { background:#fde8e8; border-color:#f44336; }
+.stale-banner { display:flex; align-items:center; gap:12px; flex-wrap:wrap; border-radius:8px; padding:12px 16px; margin-bottom:16px; font-size:0.95rem; font-weight:600; }
+.stale-banner.red { background:#fde8e8; border:2px solid #f44336; color:#b91c1c; }
+.stale-banner.yellow { background:#fff3cd; border:2px solid #ffc107; color:#92400e; }
+.stale-banner button { padding:6px 16px; background:#b91c1c; color:#fff; border:none; border-radius:6px; cursor:pointer; font-size:0.88rem; font-weight:600; }
+.stale-banner.yellow button { background:#b45309; }
+.stale-banner button:hover { opacity:0.88; }
 .spinner { width:16px; height:16px; border:2px solid #2196f3; border-top-color:transparent; border-radius:50%; animation:spin 0.8s linear infinite; }
 @keyframes spin { to { transform:rotate(360deg); } }
 h2 { font-size:1.1rem; margin:20px 0 10px; color:#444; }
@@ -52,6 +58,7 @@ a:hover { text-decoration:underline; }
     <div class="spinner"></div>
     <span id="status-text">Загрузка данных...</span>
 </div>
+<div class="stale-banner" id="stale-banner" style="display:none"></div>
 <div id="content"></div>
 
 <script>
@@ -60,10 +67,17 @@ const MAX_FAST_RETRIES = 5;
 const FETCH_TIMEOUT = 30000;
 let retries = 0;
 let everLoaded = false;
+let lastData = null;
+let bannerTimer = null;
 
 function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
-function render(data) {
+function fetchedAtStr(data) {
+    if (data && data.__fetched_at) return new Date(data.__fetched_at).toLocaleString('ru-RU');
+    return localStorage.getItem('stats_cache_time') || 'неизвестного времени';
+}
+
+function render(data, fresh) {
     const now = new Date().toLocaleString('ru-RU');
     const today = data.today_real ?? 0;
     const total = data.total_real ?? 0;
@@ -71,7 +85,12 @@ function render(data) {
     const devices = data.devices || [];
     const leads = data.leads_count || 0;
 
-    let html = '<p class="meta">Данные в реальном времени &middot; Обновлено: ' + esc(now) + '</p>';
+    let html;
+    if (fresh) {
+        html = '<p class="meta">Данные в реальном времени &middot; Обновлено: ' + esc(now) + '</p>';
+    } else {
+        html = '<p class="meta">Данные от ' + esc(fetchedAtStr(data)) + '</p>';
+    }
 
     html += '<div class="grid">';
     html += '<div class="card green"><div class="num">' + today + '</div><div class="label">Сегодня (реальные)</div></div>';
@@ -114,7 +133,9 @@ function render(data) {
 
     document.getElementById('content').innerHTML = html;
 
-    try { localStorage.setItem('stats_cache', JSON.stringify(data)); localStorage.setItem('stats_cache_time', new Date().toLocaleString('ru-RU')); } catch(e) {}
+    if (fresh) {
+        try { localStorage.setItem('stats_cache', JSON.stringify(data)); localStorage.setItem('stats_cache_time', new Date().toLocaleString('ru-RU')); } catch(e) {}
+    }
 }
 
 function setStatus(kind, html) {
@@ -126,6 +147,47 @@ function setStatus(kind, html) {
     } else {
         s.innerHTML = '<span id="status-text">' + html + '</span>';
     }
+}
+
+function isDifferentDay(ts) {
+    const d = new Date(ts), n = new Date();
+    return d.getFullYear() !== n.getFullYear() || d.getMonth() !== n.getMonth() || d.getDate() !== n.getDate();
+}
+
+function showStaleBanner(data, failed) {
+    const el = document.getElementById('stale-banner');
+    const ts = (data && data.__fetched_at) ? data.__fetched_at : 0;
+    const ageMin = ts ? (Date.now() - ts) / 60000 : Infinity;
+    const when = fetchedAtStr(data);
+    let cls, text;
+    if (!ts || isDifferentDay(ts)) {
+        cls = 'red';
+        if (failed) {
+            text = '&#x26a0;&#xfe0f; <strong>Данные устарели &mdash; от ' + esc(when) + '.</strong> '
+                 + 'Сервер статистики недоступен, показываем сохранённые данные.';
+        } else {
+            text = '&#x26a0;&#xfe0f; <strong>Данные от ' + esc(when) + '</strong> &mdash; обновляем...';
+        }
+    } else if (ageMin > 5) {
+        cls = 'yellow';
+        text = failed
+            ? '&#x26a0;&#xfe0f; Обновить не удалось &mdash; показаны данные от ' + esc(when) + '.'
+            : '&#x26a0;&#xfe0f; Показаны данные от ' + esc(when) + ' &mdash; обновляем...';
+    } else {
+        el.style.display = 'none';
+        el.innerHTML = '';
+        return;
+    }
+    el.className = 'stale-banner ' + cls;
+    el.innerHTML = '<span>' + text + '</span>'
+        + (failed ? '<button type="button" onclick="retries=0;load(true)">Обновить сейчас</button>' : '');
+    el.style.display = 'flex';
+}
+
+function hideStaleBanner() {
+    const el = document.getElementById('stale-banner');
+    el.style.display = 'none';
+    el.innerHTML = '';
 }
 
 async function fetchWithTimeout(url, timeout) {
@@ -152,13 +214,17 @@ async function load(isRetry) {
 
     if (!everLoaded && cached) {
         try {
-            render(JSON.parse(cached));
+            const data = JSON.parse(cached);
+            lastData = data;
+            render(data, false);
             everLoaded = true;
+            showStaleBanner(data, false);
         } catch(e) {}
     }
 
     if (everLoaded && cached) {
         setStatus('loading', 'Обновление данных... (показаны сохранённые: ' + esc(cachedTime) + ')');
+        if (lastData) showStaleBanner(lastData, false);
     } else if (isRetry) {
         setStatus('loading', 'Сервер недоступен, повторная попытка... (' + (retries + 1) + ')');
     } else {
@@ -167,9 +233,12 @@ async function load(isRetry) {
 
     try {
         const data = await fetchWithTimeout(API, FETCH_TIMEOUT);
-        render(data);
+        data.__fetched_at = Date.now();
+        lastData = data;
+        render(data, true);
         everLoaded = true;
         retries = 0;
+        hideStaleBanner();
         document.getElementById('status').style.display = 'none';
         document.getElementById('retry-count').textContent = '';
         return;
@@ -186,6 +255,7 @@ async function load(isRetry) {
             scheduleRetry(30000);
             return;
         }
+        if (lastData) showStaleBanner(lastData, true);
         const wait = retries <= 3 ? 10000 : (retries <= 10 ? 30000 : 60000);
         setStatus('loading', 'Не удалось обновить, автоповтор через ' + Math.round(wait/1000) + ' сек. Показаны сохранённые данные: ' + esc(cachedTime));
         document.getElementById('retry-count').innerHTML = '<button class="retry-btn" onclick="retries=0;load(true);">Обновить сейчас</button>';
