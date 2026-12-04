@@ -382,7 +382,7 @@ def load_visits():
     return load_json(STATS_FILE)
 
 def save_visits(visits):
-    save_json(STATS_FILE, visits[-200:])
+    save_json(STATS_FILE, visits[-5000:])
 
 def count_sessions(visits, since=None):
     from datetime import datetime, timedelta
