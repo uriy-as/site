@@ -21,7 +21,7 @@ jobs:
   snipe:
     runs-on: ubuntu-latest
     env:
-      SNIPER_TG_TOKEN: ${{ secrets.TELEGRAM_CHANNEL_TOKEN }}
+      SNIPER_TG_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
       SNIPER_TG_CHAT: "1994948658"
     steps:
       - uses: actions/checkout@v4
