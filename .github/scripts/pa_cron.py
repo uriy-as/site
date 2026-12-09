@@ -157,6 +157,36 @@ def add(key):
     print('DONE: cron job created')
 
 
+def notify_url(key):
+    """Отправить URL для внешнего cron в Telegram админа (ключи в лог не пишутся)."""
+    token = os.environ.get('TELEGRAM_TOKEN', '').strip()
+    chat = os.environ.get('TG_ADMIN_CHAT', '1994948658').strip()
+    if not token:
+        print('ERROR: TELEGRAM_TOKEN env not set')
+        sys.exit(1)
+    url = f'{TG_URL}?key={key}'
+    text = (
+        '⏰ <b>URL для внешнего cron (автопостинг vc/Telegram)</b>\n\n'
+        f'<code>{url}</code>\n\n'
+        'Как настроить (cron-job.org):\n'
+        '1. Регистрация → Create cron job\n'
+        '2. URL: вставить строку выше целиком\n'
+        '3. Method: GET\n'
+        '4. Cron: 0 6 * * 1,3,5  (Пн/Ср/Пт, 06:00 UTC = 08:00 Киев)\n'
+        '5. Test now → в ответе должно быть "skipped": "already_today" (это норма)\n\n'
+        'Сервер сам выберет пост, сам отправит в @webstudio_chanel и закоммитит. '
+        'ПК и GitHub для этого не нужны.'
+    )
+    r = requests.post(f'https://api.telegram.org/bot{token}/sendMessage',
+                      json={'chat_id': chat, 'text': text, 'parse_mode': 'HTML',
+                            'disable_web_page_preview': True},
+                      timeout=30)
+    ok = r.json().get('ok')
+    print('telegram notify:', 'OK' if ok else f'FAILED {r.text[:200]}')
+    print('key used:', mask(key), '| url sent, not printed')
+    sys.exit(0 if ok else 1)
+
+
 def main():
     login()
     if MODE == 'check':
@@ -164,6 +194,10 @@ def main():
         ok = check_tg(key)
         print('RESULT:', 'OK' if ok else 'FAILED')
         sys.exit(0 if ok else 1)
+    if MODE == 'notify':
+        key = get_key()
+        notify_url(key)
+        return
     if MODE == 'dump':
         # сначала — меню личного кабинета, чтобы найти реальный путь cron
         r = s.get(f'{BASE}/user/{USER}/', timeout=30)

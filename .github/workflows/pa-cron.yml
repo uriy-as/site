@@ -6,12 +6,13 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "check | dump | add"
+        description: "check | dump | add | notify"
         type: choice
         options:
           - check
           - dump
           - add
+          - notify
         default: check
 
 jobs:
@@ -24,4 +25,5 @@ jobs:
         env:
           PA_USERNAME: ${{ secrets.PA_USERNAME }}
           PA_PASSWORD: ${{ secrets.PA_PASSWORD }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
         run: python3 .github/scripts/pa_cron.py "${{ inputs.mode }}"
