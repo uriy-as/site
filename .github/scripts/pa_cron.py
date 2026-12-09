@@ -165,6 +165,11 @@ def main():
         print('RESULT:', 'OK' if ok else 'FAILED')
         sys.exit(0 if ok else 1)
     if MODE == 'dump':
+        # сначала — меню личного кабинета, чтобы найти реальный путь cron
+        r = s.get(f'{BASE}/user/{USER}/', timeout=30)
+        print('dashboard HTTP', r.status_code)
+        links = sorted(set(re.findall(rf'/user/{USER}/[a-z_\-]+/', r.text)))
+        print('sections:', links)
         html, csrf, path = cron_page()
         print('page path:', path)
         print('csrf:', mask(csrf))
