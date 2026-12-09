@@ -174,6 +174,15 @@ def main():
         print('page path:', path)
         print('csrf:', mask(csrf))
         dump(html)
+        # что реально на странице
+        text = re.sub(r'<script[\s\S]*?</script>', ' ', html)
+        text = re.sub(r'<[^>]+>', ' ', text)
+        text = re.sub(r'\s+', ' ', text)
+        print('PAGE TEXT:', text[:1500])
+        forms = re.findall(r'<form[^>]*action="([^"]*)"[^>]*>', html)
+        print('forms actions:', forms)
+        page_links = sorted(set(re.findall(rf'/user/{USER}/[a-z_\-]+/[a-z_\-]*/', html)))
+        print('page sublinks:', page_links)
         return
     if MODE == 'add':
         key = get_key()
