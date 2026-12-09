@@ -424,7 +424,11 @@ if (form && modal && modalClose) {
             }
         });
 
-        btn.textContent = lang === 'ru' ? 'EN' : 'RU';
+        // Кнопки языка нет на отдельных страницах (kopirajting/copywriting) —
+        // без этой проверки applyLang падала и обрывала IIFE (toggleLang не определялся).
+        if (btn) {
+            btn.textContent = lang === 'ru' ? 'EN' : 'RU';
+        }
         document.documentElement.lang = lang;
     }
 
