@@ -95,10 +95,20 @@ def check_tg(key):
     return bool(d.get('ok') or d.get('skipped') in ('already_today', 'day'))
 
 
+CRON_PATHS = ['/cron/', '/tasks/', '/cronjobs/', '/scheduled_tasks/']
+
+
 def cron_page():
-    r = s.get(f'{BASE}/user/{USER}/cron/', timeout=30)
-    r.raise_for_status()
-    return r.text, csrf_from(r.text) or s.cookies.get('csrftoken', '')
+    last = None
+    for path in CRON_PATHS:
+        url = f'{BASE}/user/{USER}{path}'
+        r = s.get(url, timeout=30)
+        print(f'  GET {path} -> HTTP {r.status_code}')
+        if r.status_code == 200:
+            return r.text, csrf_from(r.text) or s.cookies.get('csrftoken', ''), path
+        last = r
+    print('ERROR: no cron page found among', CRON_PATHS)
+    sys.exit(1)
 
 
 def dump(html):
@@ -114,7 +124,7 @@ def dump(html):
 
 
 def add(key):
-    html, csrf = cron_page()
+    html, csrf, path = cron_page()
     if not csrf:
         print('ERROR: no CSRF on cron page')
         sys.exit(1)
@@ -131,11 +141,11 @@ def add(key):
     }
     print('POSTing cron job (command masked):',
           command.replace(key, mask(key))[:120])
-    r = s.post(f'{BASE}/user/{USER}/cron/', data=data,
-               headers={'Referer': f'{BASE}/user/{USER}/cron/'}, timeout=30)
+    r = s.post(f'{BASE}/user/{USER}{path}', data=data,
+               headers={'Referer': f'{BASE}/user/{USER}{path}'}, timeout=30)
     print(f'POST HTTP {r.status_code} -> {r.url}')
     # verify
-    html2, _ = cron_page()
+    html2, _, _ = cron_page()
     found = 'tg-post' in html2
     print('verify: job with tg-post in cron page:', 'FOUND' if found else 'NOT FOUND')
     if not found:
@@ -155,7 +165,8 @@ def main():
         print('RESULT:', 'OK' if ok else 'FAILED')
         sys.exit(0 if ok else 1)
     if MODE == 'dump':
-        html, csrf = cron_page()
+        html, csrf, path = cron_page()
+        print('page path:', path)
         print('csrf:', mask(csrf))
         dump(html)
         return
