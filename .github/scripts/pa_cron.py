@@ -95,7 +95,7 @@ def check_tg(key):
     return bool(d.get('ok') or d.get('skipped') in ('already_today', 'day'))
 
 
-CRON_PATHS = ['/cron/', '/tasks/', '/cronjobs/', '/scheduled_tasks/']
+CRON_PATHS = ['/tasks_tab/', '/cron/', '/tasks/', '/cronjobs/', '/scheduled_tasks/']
 
 
 def cron_page():
