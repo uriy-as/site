@@ -2,12 +2,14 @@
 """Менеджер cron-задач на PythonAnywhere для автопостинга в Telegram.
 
 Режимы:
-  check — прочитать ключ с сервера и проверить /api/tg-post (без отправки постов)
-  dump  — показать существующие cron-задачи и форму добавления (имена полей)
-  add   — создать cron-задачу: Пн/Ср/Пт 06:00 UTC, вызов /api/tg-post
+  check  — прочитать ключ с сервера и проверить /api/tg-post (без отправки постов)
+  dump   — показать существующие cron-задачи и форму добавления (имена полей)
+  add    — создать cron-задачу: Пн/Ср/Пт 06:00 UTC, вызов /api/tg-post
+  leads  — показать последние заявки с сайта (leads.json с датами/контактами)
 
 Секреты (PA_PASSWORD, ключ DIAG) в лог не печатаются — только маска.
 """
+import json
 import os
 import re
 import sys
@@ -187,6 +189,34 @@ def notify_url(key):
     sys.exit(0 if ok else 1)
 
 
+def leads():
+    """Показать последние заявки с сайта (leads.json: даты, контакты, текст)."""
+    raw, detail = api_get_file('/home/Astap/mysite/leads.json')
+    if raw is None:
+        print(f'ERROR: cannot read leads.json: {detail}')
+        sys.exit(1)
+    try:
+        data = json.loads(raw)
+    except Exception as e:
+        print('ERROR: invalid JSON in leads.json:', e)
+        sys.exit(1)
+    if not isinstance(data, list):
+        print('ERROR: leads.json is not a list')
+        sys.exit(1)
+    n = int(os.environ.get('LEADS_N', '10'))
+    print(f'total leads: {len(data)}; showing last {min(n, len(data))}')
+    for l in reversed(data[-n:]):
+        date = (l.get('date') or '?')[:16].replace('T', ' ') + ' UTC'
+        name = l.get('name') or '(без имени)'
+        contact = ' '.join(x for x in [l.get('phone', ''), l.get('email', '')] if x)
+        msg = re.sub(r'\s+', ' ', l.get('message', '') or '')[:300]
+        print('---')
+        print(f'  {date} | {name} | {contact or "(нет контакта)"}')
+        print(f'  page={l.get("page", "?")} source={l.get("source", "?")} ip={l.get("ip", "")}')
+        print(f'  msg: {msg}')
+    print('DONE')
+
+
 def main():
     login()
     if MODE == 'check':
@@ -197,6 +227,9 @@ def main():
     if MODE == 'notify':
         key = get_key()
         notify_url(key)
+        return
+    if MODE == 'leads':
+        leads()
         return
     if MODE == 'dump':
         # сначала — меню личного кабинета, чтобы найти реальный путь cron

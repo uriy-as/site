@@ -1,18 +1,20 @@
 name: PA Cron Manager
 
 # Управление cron-задачей на PythonAnywhere для автопостинга в Telegram.
-# Режимы: check (проверка ключа/эндпоинта), dump (просмотр формы), add (создание задачи).
+# Режимы: check (проверка ключа/эндпоинта), dump (просмотр формы), add (создание задачи),
+#         leads (последние заявки с сайта).
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "check | dump | add | notify"
+        description: "check | dump | add | notify | leads"
         type: choice
         options:
           - check
           - dump
           - add
           - notify
+          - leads
         default: check
 
 jobs:
