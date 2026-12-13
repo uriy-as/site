@@ -1405,6 +1405,22 @@
 - 💬 **Dev.to:** ❤️ **Kevin Hall — лайк на «5 Web Scraping Mistakes»** (последняя статья); **ответ seotto отправлен** (вопрос 11.12 про backfill baseline при холодном старте — ответ про GSC-снимки и zero-result log; отправлен первым Submit, повторы отклонены «Body markdown has already been taken» — это норма). Технаходка: тред seotto = под чужой статьёй (`dev.to/seotto/...`), наш комментарий `astap/comment/3oegn`.
 - 🔴 **Заявка 12.12 разобрана — мошенник** (WhatsApp-схема, +79109437787, Тула) — см. раздел выше; ответов не давать.
 
+### 🟢 КАТАЛОГИ (13.12): TopDevelopers + GoodFirms ПОДАНЫ — P1 закрыт
+- ✅ **TopDevelopers.co — профиль подан, id=32012** («Company Profile Saved»):
+  - Регистрация на `astap1959@yandex.com` + верификация (письмо; сначала пробовал `info@uriy-as.org` — письмо не дойдёт, перерегистрировался). **Пароль сменён на `Astap-1959as`** (вход проверен; старый `Td2026Site7kQz9Lm`).
+  - Данные: WebStudio uriy-as · https://uriy-as.org · тэглайн · описание (CKEditor) · +380956957495 · Харьков, Украина · 2026 · Freelancer · $26–50/час · Less than $5000 · **Priority listing (Free)**.
+  - Услуги (100%): Web and Software Development 50 · AI 20 · Digital Marketing 20 · IT Services 10.
+  - ⏸ Лого не загрузилось (base64-передача сломалась) — вручную: `/user/company_profile` → Upload Logo → `gf-logo-800x480.png`.
+  - ⚙️ Технаходки: **About = CKEDITOR** (`instances['profile_about_comp1']`, не Summernote — валидатор читает `CKEDITOR.getData()`); кнопки Submit/Save не цепляют jQuery-обработчик → **реальный клик по ref** или `form.requestSubmit(btn)`; услуги `service_percentage[ID]` сумма ровно 100; AJAX-форма шлёт POST на `/dashboard/companyTask` (ответ `{"success":true,"company_id":32012}`).
+- 🟢 **GoodFirms — 4 шага пройдены, профиль ПОДАН (попытка №3 УДАЛАСЬ!):**
+  - **Публичная страница: https://www.goodfirms.co/company/webstudio-uriy-as** · статус **Pending** (модерация) · **62% Profile Completion (15/21)**.
+  - Вход через Google (`astap1959@yandex.com`, авто). Данные: WebStudio uriy-as · тэглайн · лого 180×180 · 2026 · Freelancer · $25–49 · uriy-as.org · +380956957495 · uriy.as59@yandex.com · описание EN · Reasons 1–3.
+  - STEP 2: Kharkiv (автокомплит) + Alexandrovsky avenue 142 + 61000 + телефон. STEP 3: услуги Web Development 50% / SEO 30% / AI 20% + **focus areas каждой услуги = 100%** (Web Dev: WordPress/HTML5/CSS 40/30/30; SEO: Technical/On-Page/Consulting/Link Building 40/30/20/10; AI: ChatGPT/Generative AI/RAG 40/30/30). STEP 4: Small Business 100% + индустрии Business Services 50/Retail 30/eCommerce 20.
+  - **🏆 КЛЮЧ К УСПЕХУ (попытки 1–2 падали): РЕАЛЬНЫЙ ВВОД `browser.fill` + реальный клик по ref** (JS-сеттеры не пишут в React-state). Плюс невидимые поля: **AI TOOLS** (секция «AI TOOLS & PURPOSE» — обязателен ≥1 инструмент с purpose; пустые дубли-строки удалять кнопкой Remove row).
+  - ⚙️ Технаходки: React-фибра `__reactFiber$...`; баннер-валидатор найден в бандле `Organisation-B_v_GDYu.js`; автокомплит города = клик по подсказке `Kharkiv, Kharkiv, Ukraine`; select'ы — реальный выбор; тосты «Locations saved» = шаг прошёл.
+  - ⏳ Остаток профиля (38%): отзывы (0), возможно portfolio/сертификаты — подтянется по мере развития.
+- **Итог по P1 «каталоги»:** DesignRush ✅ (12.12) + TopDevelopers ✅ + GoodFirms ✅ + workspace.ru ✅ + GBP (видео на ревью) + Яндекс.Карты (модерация). Не сделано: только карьера Habr (опционально).
+
 ## План на завтра (10.12.2026, четверг)
 
 1. **Утром (первая сессия дня):** отчёт по правилу — посещения сайта (`/api/stats`) + Dev.to (публичный снимок; точные просмотры при наличии `DEVTO_API_KEY`).
