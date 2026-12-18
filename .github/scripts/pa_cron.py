@@ -259,17 +259,22 @@ def main():
         add(key)
         return
     if MODE == 'reload':
-        print('cookies:', [c.name for c in s.cookies])
-        r0 = s.get(f'{BASE}/user/{USER}/', timeout=30)
-        print('dashboard GET:', r0.status_code, '->', r0.url[:140])
-        csrf = s.cookies.get('csrftoken', '')
-        print('csrf len:', len(csrf))
-        url = f'{BASE}/user/{USER}/webapps/{USER}.pythonanywhere.com/reload'
-        r = s.post(url, data={'csrfmiddlewaretoken': csrf},
+        r1 = s.get(f'{BASE}/user/{USER}/webapps/', timeout=30)
+        names = sorted(set(re.findall(rf'/user/{USER}/webapps/([^/"\'>\s]+)/', r1.text)))
+        print('webapp names found:', names)
+        m = re.search(r'Anywhere\.csrfToken\s*=\s*["\']([^"\']+)', r1.text)
+        page_csrf = m.group(1) if m else ''
+        print('page csrf len:', len(page_csrf))
+        if not names:
+            print('ERROR: no webapp found on page')
+            sys.exit(1)
+        name = names[0]
+        url = f'{BASE}/user/{USER}/webapps/{name}/reload'
+        r = s.post(url, data={'csrfmiddlewaretoken': page_csrf or s.cookies.get('csrftoken', '')},
                    headers={'Referer': f'{BASE}/user/{USER}/webapps/'}, timeout=120)
         print('reload HTTP', r.status_code, '->', r.url[:160])
         body = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', r.text))
-        print('body:', body[:400])
+        print('body:', body[:300])
         return
     if MODE == 'webapp':
         r = s.get(f'{BASE}/user/{USER}/webapps/', timeout=30)
