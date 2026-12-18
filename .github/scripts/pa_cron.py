@@ -258,6 +258,16 @@ def main():
             sys.exit(1)
         add(key)
         return
+    if MODE == 'webapp':
+        r = s.get(f'{BASE}/user/{USER}/webapps/', timeout=30)
+        print('webapps HTTP', r.status_code)
+        for m in sorted(set(re.findall(r'/[^"\'<>\s]+\.py', r.text))):
+            print('FILE:', m)
+        text = re.sub(r'<script[\s\S]*?</script>', ' ', r.text)
+        text = re.sub(r'<[^>]+>', ' ', text)
+        text = re.sub(r'\s+', ' ', text)
+        print('PAGE:', text[:3000])
+        return
     if MODE == 'read':
         path = (sys.argv[2] if len(sys.argv) > 2 else '').strip()
         if not path:
