@@ -770,6 +770,33 @@ def robots():
          'Disallow: /pixel\n')
     return Response(r, mimetype='text/plain')
 
+_GEO_CACHE = {}
+
+
+def geo_country(ip):
+    """Страна по IP (код ISO). Best-effort: кеш /24 в памяти, ip-api.com,
+    таймаут 0.5с, любые ошибки глотаем — статистика не должна из-за этого падать."""
+    if not ip:
+        return ''
+    key = '.'.join(ip.split('.')[:3])
+    cached = _GEO_CACHE.get(key)
+    if cached is not None:
+        return cached
+    cc = ''
+    try:
+        r = requests.get('http://ip-api.com/json/' + ip + '?fields=status,countryCode',
+                         timeout=0.5)
+        if r.status_code == 200:
+            data = r.json()
+            if data.get('status') == 'success':
+                cc = data.get('countryCode', '') or ''
+    except Exception:
+        cc = ''
+    if cc:
+        _GEO_CACHE[key] = cc
+    return cc
+
+
 @app.route('/pixel')
 def pixel():
     page = request.args.get('page', '/')
@@ -787,7 +814,7 @@ def pixel():
         visits = load_visits()
         visits.append({
             'page': page, 'ref': ref, 'screen': screen, 'device': dev,
-            'ip': ip, 'ua': ua,
+            'ip': ip, 'ua': ua, 'country': geo_country(ip),
             'date': datetime.utcnow().isoformat()
         })
         save_visits(visits)
@@ -822,7 +849,7 @@ def visit():
         visits = load_visits()
         visits.append({
             'page': page, 'ref': data.get('ref', ''), 'screen': data.get('screen', ''), 'device': dev,
-            'ip': real_ip(), 'ua': ua,
+            'ip': real_ip(), 'ua': ua, 'country': geo_country(real_ip()),
             'date': datetime.utcnow().isoformat()
         })
         save_visits(visits)
@@ -990,6 +1017,7 @@ def api_stats():
     page_counts = Counter(v.get('page', '/') for v in visits).most_common(10)
     device_counts = Counter(v.get('device', 'unknown') for v in visits)
     real_sources = Counter(source_of(v.get('ref', '')) for v in real_visits)
+    country_counts = Counter(v.get('country') or '—' for v in real_visits)
     lead_sources = Counter(l.get('source') or source_of(l.get('ref', '')) for l in leads)
     lead_pages = Counter(l.get('page') or 'unknown' for l in leads)
     today_visits = [v for v in real_visits if v.get('date', '').startswith(today_str)]
@@ -1000,6 +1028,7 @@ def api_stats():
         'device': v.get('device', ''),
         'source': source_of(v.get('ref', '')),
         'ip': mask_ip(v.get('ip', '')),
+        'country': v.get('country', ''),
         'cloud': is_cloud_seen(v.get('ip', '')),
     } for v in reversed(today_visits)]
     lock_free = _cloud_lock.acquire(timeout=0.1)
@@ -1030,6 +1059,7 @@ def api_stats():
         'pages': [{'path': p, 'count': c} for p, c in page_counts],
         'devices': [{'type': d, 'count': c} for d, c in device_counts.items()],
         'sources': [{'source': s, 'count': c} for s, c in real_sources.most_common(12)],
+        'countries': [{'country': c, 'count': n} for c, n in country_counts.most_common(15)],
         'lead_sources': [{'source': s, 'count': c} for s, c in lead_sources.most_common()],
         'lead_pages': [{'page': p, 'count': c} for p, c in lead_pages.most_common()],
         'last_10': [{'date': v['date'][:19].replace('T', ' '), 'page': v.get('page', '/'), 'device': v.get('device', ''), 'source': source_of(v.get('ref', ''))} for v in reversed(visits[-10:])],
