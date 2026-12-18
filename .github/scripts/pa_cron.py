@@ -260,17 +260,22 @@ def main():
         return
     if MODE == 'reload':
         r1 = s.get(f'{BASE}/user/{USER}/webapps/', timeout=30)
-        print('list page:', r1.status_code)
-        # инлайн-скрипты, где упоминается reload_web_app
-        for m2 in re.finditer(r'<script[^>]*>(.*?)</script>', r1.text, re.S):
-            body_js = m2.group(1)
-            if 'reload_web_app' in body_js or 'reload' in body_js.lower():
-                js = re.sub(r'\s+', ' ', body_js)
-                if 'reload' in js.lower():
-                    print('JS:', js[:700])
-        # внешние скрипты
-        for m3 in re.finditer(r'<script[^>]+src="([^"]+)"', r1.text):
-            print('SRC:', m3.group(1))
+        m = re.search(r'Anywhere\.csrfToken\s*=\s*["\']([^"\']+)', r1.text)
+        page_csrf = m.group(1) if m else s.cookies.get('csrftoken', '')
+        fm = re.search(r'<form class="reload_web_app"[^>]*action="([^"]+)"', r1.text)
+        url = BASE + fm.group(1)
+        hdr = {
+            'Referer': f'{BASE}/user/{USER}/webapps/',
+            'Origin': BASE,
+            'X-Requested-With': 'XMLHttpRequest',
+            'X-CSRFToken': page_csrf,
+            'Accept': 'application/json, text/javascript, */*; q=0.01',
+        }
+        # Точно как браузер: data:{} + токен в заголовке
+        r = s.post(url, headers=hdr, timeout=120)
+        print('RELOAD(xhr):', r.status_code, '->', r.url[:140])
+        print('  history:', [(h.status_code, (h.headers.get('Location') or '')[:90]) for h in r.history])
+        print('  body:', re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', r.text))[:300])
         return
     if MODE == 'webapp':
         r = s.get(f'{BASE}/user/{USER}/webapps/', timeout=30)
