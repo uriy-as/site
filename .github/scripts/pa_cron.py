@@ -258,8 +258,11 @@ def main():
             sys.exit(1)
         add(key)
         return
-    if MODE.startswith('read '):
-        path = MODE[5:].strip()
+    if MODE == 'read':
+        path = (sys.argv[2] if len(sys.argv) > 2 else '').strip()
+        if not path:
+            print('read mode requires a path argument')
+            sys.exit(2)
         content, detail = api_get_file(path)
         if content is None:
             print(f'read {path}: ERROR {detail}')

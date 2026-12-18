@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "check | dump | add | notify | leads"
+        description: "check | dump | add | notify | leads | read"
         type: choice
         options:
           - check
@@ -15,7 +15,12 @@ on:
           - add
           - notify
           - leads
+          - read
         default: check
+      path:
+        description: "Path on PA server (for mode=read)"
+        type: string
+        default: ""
 
 jobs:
   manage:
@@ -28,4 +33,4 @@ jobs:
           PA_USERNAME: ${{ secrets.PA_USERNAME }}
           PA_PASSWORD: ${{ secrets.PA_PASSWORD }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-        run: python3 .github/scripts/pa_cron.py "${{ inputs.mode }}"
+        run: python3 .github/scripts/pa_cron.py "${{ inputs.mode }}" "${{ inputs.path }}"
