@@ -260,20 +260,18 @@ def main():
         return
     if MODE == 'reload':
         r1 = s.get(f'{BASE}/user/{USER}/webapps/', timeout=30)
-        m = re.search(r'Anywhere\.csrfToken\s*=\s*["\']([^"\']+)', r1.text)
-        page_csrf = m.group(1) if m else s.cookies.get('csrftoken', '')
-        names = sorted(set(re.findall(rf'/user/{USER}/webapps/([^/"\'>\s]+)/', r1.text)))
-        name = names[0] if names else ''
-        cfg_url = f'{BASE}/user/{USER}/webapps/{name}/'
-        rc = s.get(cfg_url, timeout=30)
-        print('config page:', rc.status_code)
-        # Ищем кнопку/форму reload на самой странице конфигурации
-        for m2 in re.finditer(r'.{160}reload.{200}', rc.text, re.I | re.S):
+        print('list page:', r1.status_code)
+        # Ищем кнопку/форму reload на СПИСОЧНОЙ странице
+        seen = set()
+        for m2 in re.finditer(r'.{200}reload.{260}', r1.text, re.I | re.S):
             frag = re.sub(r'\s+', ' ', m2.group(0))
-            print('FRAG:', frag[:360])
-        # Формы на странице
-        for m3 in re.finditer(r'<form[^>]*>', rc.text, re.I):
-            print('FORM:', m3.group(0)[:220])
+            key = frag[:80]
+            if key in seen:
+                continue
+            seen.add(key)
+            print('FRAG:', frag[:440])
+        for m3 in re.finditer(r'<form[^>]*>', r1.text, re.I):
+            print('FORM:', m3.group(0)[:240])
         return
     if MODE == 'webapp':
         r = s.get(f'{BASE}/user/{USER}/webapps/', timeout=30)
