@@ -260,12 +260,15 @@ def main():
         return
     if MODE == 'reload':
         r1 = s.get(f'{BASE}/user/{USER}/webapps/', timeout=30)
+        m = re.search(r'Anywhere\.csrfToken\s*=\s*["\']([^"\']+)', r1.text)
+        page_csrf = m.group(1) if m else s.cookies.get('csrftoken', '')
         fm = re.search(r'<form class="reload_web_app"[^>]*action="([^"]+)"', r1.text)
         url = BASE + fm.group(1)
-        # Шаг 1: вызываем reload, ловим редирект
+        # Шаг 1: вызываем reload с валидным CSRF, ловим редирект
         r = s.post(url, headers={'Referer': f'{BASE}/user/{USER}/webapps/',
                                  'Origin': BASE,
-                                 'X-Requested-With': 'XMLHttpRequest'}, timeout=60)
+                                 'X-Requested-With': 'XMLHttpRequest',
+                                 'X-CSRFToken': page_csrf}, timeout=60)
         print('RELOAD attempt:', r.status_code, '->', r.url[:130])
         if '/login' not in r.url:
             print('SUCCESS (no login bounce)')
@@ -275,14 +278,13 @@ def main():
         print('login page status:', lg.status_code, '->', lg.url[:130])
         txt = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', lg.text))
         i = txt.lower().find('confirm')
-        print('confirm ctx:', txt[max(0, i - 120):i + 300] if i >= 0 else 'no "confirm" text')
+        print('confirm ctx:', txt[max(0, i - 150):i + 350] if i >= 0 else 'no "confirm" text')
         for m2 in re.finditer(r'<form[^>]*>', lg.text):
-            print('LOGIN FORM:', m2.group(0)[:260])
-        # все input'ы форм входа
+            print('LOGIN FORM:', m2.group(0)[:280])
         for m3 in re.finditer(r'<input[^>]*>', lg.text):
             tag = m3.group(0)
             if 'hidden' in tag or 'password' in tag or 'username' in tag or 'step' in tag:
-                print('INPUT:', tag[:240])
+                print('INPUT:', tag[:260])
         return
     if MODE == 'webapp':
         r = s.get(f'{BASE}/user/{USER}/webapps/', timeout=30)
