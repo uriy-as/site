@@ -262,23 +262,18 @@ def main():
         r1 = s.get(f'{BASE}/user/{USER}/webapps/', timeout=30)
         m = re.search(r'Anywhere\.csrfToken\s*=\s*["\']([^"\']+)', r1.text)
         page_csrf = m.group(1) if m else s.cookies.get('csrftoken', '')
-        hdr = {'Referer': f'{BASE}/user/{USER}/webapps/', 'X-CSRFToken': page_csrf}
-        # Контроль А: POST на сам список веб-приложений (GET тут работает)
-        ra = s.post(f'{BASE}/user/{USER}/webapps/', data={'csrfmiddlewaretoken': page_csrf},
-                    headers=hdr, timeout=30)
-        print('CTRL-A POST list:', ra.status_code, '->', ra.url[:120])
-        print('  history:', [(h.status_code, (h.headers.get('Location') or '')[:80]) for h in ra.history])
-        # Контроль Б: POST на dashboard
-        rb = s.post(f'{BASE}/user/{USER}/', data={'csrfmiddlewaretoken': page_csrf},
-                    headers={'Referer': f'{BASE}/user/{USER}/', 'X-CSRFToken': page_csrf}, timeout=30)
-        print('CTRL-B POST dashboard:', rb.status_code, '->', rb.url[:120])
-        # Основной: reload
         names = sorted(set(re.findall(rf'/user/{USER}/webapps/([^/"\'>\s]+)/', r1.text)))
-        url = f'{BASE}/user/{USER}/webapps/{names[0]}/reload' if names else None
-        print('reload url:', (url or 'NONE')[:130])
-        r = s.post(url, data={'csrfmiddlewaretoken': page_csrf}, headers=hdr, timeout=120)
-        print('RELOAD:', r.status_code, '->', r.url[:130])
-        print('  history:', [(h.status_code, (h.headers.get('Location') or '')[:90]) for h in r.history])
+        name = names[0] if names else ''
+        cfg_url = f'{BASE}/user/{USER}/webapps/{name}/'
+        rc = s.get(cfg_url, timeout=30)
+        print('config page:', rc.status_code)
+        # Ищем кнопку/форму reload на самой странице конфигурации
+        for m2 in re.finditer(r'.{160}reload.{200}', rc.text, re.I | re.S):
+            frag = re.sub(r'\s+', ' ', m2.group(0))
+            print('FRAG:', frag[:360])
+        # Формы на странице
+        for m3 in re.finditer(r'<form[^>]*>', rc.text, re.I):
+            print('FORM:', m3.group(0)[:220])
         return
     if MODE == 'webapp':
         r = s.get(f'{BASE}/user/{USER}/webapps/', timeout=30)
