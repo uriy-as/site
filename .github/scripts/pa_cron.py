@@ -258,6 +258,15 @@ def main():
             sys.exit(1)
         add(key)
         return
+    if MODE.startswith('read '):
+        path = MODE[5:].strip()
+        content, detail = api_get_file(path)
+        if content is None:
+            print(f'read {path}: ERROR {detail}')
+            sys.exit(1)
+        print(f'read {path}: OK ({len(content)} chars)')
+        print(content[:5000])
+        return
     print('unknown mode:', MODE)
     sys.exit(2)
 
