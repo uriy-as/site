@@ -261,17 +261,33 @@ def main():
     if MODE == 'reload':
         r1 = s.get(f'{BASE}/user/{USER}/webapps/', timeout=30)
         print('list page:', r1.status_code)
-        # Ищем кнопку/форму reload на СПИСОЧНОЙ странице
-        seen = set()
-        for m2 in re.finditer(r'.{200}reload.{260}', r1.text, re.I | re.S):
-            frag = re.sub(r'\s+', ' ', m2.group(0))
-            key = frag[:80]
-            if key in seen:
-                continue
-            seen.add(key)
-            print('FRAG:', frag[:440])
-        for m3 in re.finditer(r'<form[^>]*>', r1.text, re.I):
-            print('FORM:', m3.group(0)[:240])
+        fm = re.search(r'<form class="reload_web_app"[^>]*action="([^"]+)"[^>]*>(.*?)</form>',
+                       r1.text, re.S)
+        if not fm:
+            print('ERROR: reload form not found')
+            sys.exit(1)
+        action = fm.group(1)
+        inner = fm.group(2)
+        im = re.search(r'<input[^>]*type="hidden"[^>]*>', inner)
+        print('hidden input:', im.group(0)[:200] if im else 'NONE')
+        nm = re.search(r'name="([^"]+)"', im.group(0)) if im else None
+        vm = re.search(r'value="([^"]+)"', im.group(0)) if im else None
+        field = nm.group(1) if nm else 'csrfmiddlewaretoken'
+        token = vm.group(1) if vm else s.cookies.get('csrftoken', '')
+        print('field:', field, 'token len:', len(token))
+        url = BASE + action if action.startswith('/') else action
+        hdr = {
+            'Referer': f'{BASE}/user/{USER}/webapps/',
+            'Origin': BASE,
+            'User-Agent': ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+                           '(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'),
+            'Content-Type': 'application/x-www-form-urlencoded',
+        }
+        r = s.post(url, data={field: token}, headers=hdr, timeout=120)
+        print('RELOAD:', r.status_code, '->', r.url[:140])
+        print('  history:', [(h.status_code, (h.headers.get('Location') or '')[:90]) for h in r.history])
+        body = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', r.text))
+        print('body:', body[:300])
         return
     if MODE == 'webapp':
         r = s.get(f'{BASE}/user/{USER}/webapps/', timeout=30)
