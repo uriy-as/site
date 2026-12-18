@@ -259,11 +259,17 @@ def main():
         add(key)
         return
     if MODE == 'reload':
+        print('cookies:', [c.name for c in s.cookies])
+        r0 = s.get(f'{BASE}/user/{USER}/', timeout=30)
+        print('dashboard GET:', r0.status_code, '->', r0.url[:140])
         csrf = s.cookies.get('csrftoken', '')
+        print('csrf len:', len(csrf))
         url = f'{BASE}/user/{USER}/webapps/{USER}.pythonanywhere.com/reload'
         r = s.post(url, data={'csrfmiddlewaretoken': csrf},
                    headers={'Referer': f'{BASE}/user/{USER}/webapps/'}, timeout=120)
-        print('reload HTTP', r.status_code, '->', r.url)
+        print('reload HTTP', r.status_code, '->', r.url[:160])
+        body = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', r.text))
+        print('body:', body[:400])
         return
     if MODE == 'webapp':
         r = s.get(f'{BASE}/user/{USER}/webapps/', timeout=30)
