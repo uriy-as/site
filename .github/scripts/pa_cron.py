@@ -258,6 +258,13 @@ def main():
             sys.exit(1)
         add(key)
         return
+    if MODE == 'reload':
+        csrf = s.cookies.get('csrftoken', '')
+        url = f'{BASE}/user/{USER}/webapps/{USER}.pythonanywhere.com/reload'
+        r = s.post(url, data={'csrfmiddlewaretoken': csrf},
+                   headers={'Referer': f'{BASE}/user/{USER}/webapps/'}, timeout=120)
+        print('reload HTTP', r.status_code, '->', r.url)
+        return
     if MODE == 'webapp':
         r = s.get(f'{BASE}/user/{USER}/webapps/', timeout=30)
         print('webapps HTTP', r.status_code)

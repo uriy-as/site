@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "check | dump | add | notify | leads | read | webapp"
+        description: "check | dump | add | notify | leads | read | webapp | reload"
         type: choice
         options:
           - check
@@ -17,6 +17,7 @@ on:
           - leads
           - read
           - webapp
+          - reload
         default: check
       path:
         description: "Path on PA server (for mode=read)"
