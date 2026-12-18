@@ -263,17 +263,41 @@ def main():
         names = sorted(set(re.findall(rf'/user/{USER}/webapps/([^/"\'>\s]+)/', r1.text)))
         print('webapp names found:', names)
         m = re.search(r'Anywhere\.csrfToken\s*=\s*["\']([^"\']+)', r1.text)
-        page_csrf = m.group(1) if m else ''
+        page_csrf = m.group(1) if m else s.cookies.get('csrftoken', '')
         print('page csrf len:', len(page_csrf))
         if not names:
             print('ERROR: no webapp found on page')
             sys.exit(1)
         name = names[0]
         url = f'{BASE}/user/{USER}/webapps/{name}/reload'
-        r = s.post(url, data={'csrfmiddlewaretoken': page_csrf or s.cookies.get('csrftoken', '')},
-                   headers={'Referer': f'{BASE}/user/{USER}/webapps/'}, timeout=120)
-        print('reload HTTP', r.status_code, '->', r.url[:160])
-        body = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', r.text))
+        hdr = {'Referer': f'{BASE}/user/{USER}/webapps/', 'X-CSRFToken': page_csrf}
+        # Попытка 1: form-field + заголовок
+        r = s.post(url, data={'csrfmiddlewaretoken': page_csrf}, headers=hdr, timeout=120)
+        print('try1:', r.status_code, '->', r.url[:130])
+        if '/login' not in r.url:
+            print('RELOAD DONE try1')
+            return
+        # Попытка 2: повторный вход с next=reload и повтор POST
+        print('bounced to login -> re-login with next')
+        nxt = url
+        lg = s.get(f'{BASE}/login/?next={nxt}', timeout=30)
+        m2 = re.search(r'Anywhere\.csrfToken\s*=\s*["\']([^"\']+)', lg.text)
+        lgcsrf = m2.group(1) if m2 else s.cookies.get('csrftoken', '')
+        r = s.post(f'{BASE}/login/?next={nxt}', data={
+            'csrfmiddlewaretoken': lgcsrf,
+            'auth-username': USER,
+            'auth-password': PASSWORD,
+            'login_view-current_step': 'auth',
+        }, headers={'Referer': lg.url}, timeout=30)
+        print('relogin:', r.status_code, '->', r.url[:130])
+        # свежая страница + csrf + POST
+        r2 = s.get(url if '/login' not in r.url else r.url, timeout=30)
+        m3 = re.search(r'Anywhere\.csrfToken\s*=\s*["\']([^"\']+)', r2.text)
+        csrf3 = m3.group(1) if m3 else s.cookies.get('csrftoken', '')
+        r3 = s.post(url, data={'csrfmiddlewaretoken': csrf3},
+                    headers={'Referer': url, 'X-CSRFToken': csrf3}, timeout=120)
+        print('try2:', r3.status_code, '->', r3.url[:130])
+        body = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', r3.text))
         print('body:', body[:300])
         return
     if MODE == 'webapp':
