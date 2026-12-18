@@ -260,31 +260,29 @@ def main():
         return
     if MODE == 'reload':
         r1 = s.get(f'{BASE}/user/{USER}/webapps/', timeout=30)
-        m = re.search(r'Anywhere\.csrfToken\s*=\s*["\']([^"\']+)', r1.text)
-        page_csrf = m.group(1) if m else s.cookies.get('csrftoken', '')
-        # Тест 1: extend (безопасно — продлевает free-срок)
-        fe = re.search(r'<form action="([^"]*/extend)" method="POST"[^>]*>(.*?)</form>',
-                       r1.text, re.S)
-        if fe:
-            im = re.search(r'<input[^>]*type="hidden"[^>]*>', fe.group(2))
-            token = re.search(r'value="([^"]+)"', im.group(0)).group(1) if im else page_csrf
-            r = s.post(BASE + fe.group(1), data={'csrfmiddlewaretoken': token},
-                       headers={'Referer': f'{BASE}/user/{USER}/webapps/',
-                                'Origin': BASE,
-                                'X-Requested-With': 'XMLHttpRequest'}, timeout=60)
-            print('EXTEND:', r.status_code, '->', r.url[:130])
-            print('  history:', [(h.status_code, (h.headers.get('Location') or '')[:70]) for h in r.history])
-        else:
-            print('EXTEND form not found')
-        # Тест 2: reload (XHR)
         fm = re.search(r'<form class="reload_web_app"[^>]*action="([^"]+)"', r1.text)
         url = BASE + fm.group(1)
+        # Шаг 1: вызываем reload, ловим редирект
         r = s.post(url, headers={'Referer': f'{BASE}/user/{USER}/webapps/',
                                  'Origin': BASE,
-                                 'X-Requested-With': 'XMLHttpRequest',
-                                 'X-CSRFToken': page_csrf}, timeout=120)
-        print('RELOAD(xhr):', r.status_code, '->', r.url[:130])
-        print('  history:', [(h.status_code, (h.headers.get('Location') or '')[:70]) for h in r.history])
+                                 'X-Requested-With': 'XMLHttpRequest'}, timeout=60)
+        print('RELOAD attempt:', r.status_code, '->', r.url[:130])
+        if '/login' not in r.url:
+            print('SUCCESS (no login bounce)')
+            return
+        # Шаг 2: что за страница login?next=reload при активной сессии
+        lg = s.get(r.url, timeout=30)
+        print('login page status:', lg.status_code, '->', lg.url[:130])
+        txt = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', lg.text))
+        i = txt.lower().find('confirm')
+        print('confirm ctx:', txt[max(0, i - 120):i + 300] if i >= 0 else 'no "confirm" text')
+        for m2 in re.finditer(r'<form[^>]*>', lg.text):
+            print('LOGIN FORM:', m2.group(0)[:260])
+        # все input'ы форм входа
+        for m3 in re.finditer(r'<input[^>]*>', lg.text):
+            tag = m3.group(0)
+            if 'hidden' in tag or 'password' in tag or 'username' in tag or 'step' in tag:
+                print('INPUT:', tag[:240])
         return
     if MODE == 'webapp':
         r = s.get(f'{BASE}/user/{USER}/webapps/', timeout=30)
