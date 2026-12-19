@@ -216,7 +216,13 @@ for attempt in range(3):
     try:
         r = s.post(reload_url, data={'csrfmiddlewaretoken': csrf2},
                    headers={'Referer': f'{BASE}/user/{USER}/webapps/'}, timeout=120)
-        print(f'   Reload try {attempt + 1}: HTTP {r.status_code}')
+        print(f'   Reload try {attempt + 1}: HTTP {r.status_code} -> {r.url[:100]}')
+        if '/login' in r.url:
+            # PA отбивает reload на логин даже при валидной сессии (регресс PA,
+            # диагностировано 18.12). Старый код это маскировал под успех.
+            print('   ERROR: reload bounced to login - PA console issue, '
+                  'manual reload required in the browser. File IS uploaded.')
+            continue
         if r.status_code == 200:
             ok = True
             break

@@ -797,6 +797,27 @@ def geo_country(ip):
     return cc
 
 
+_burst_log = []
+
+
+def is_burst_bot(ip, window=60, min_nets=3):
+    """Пачка визитов с разных /24-сетей за короткое окно = автоматизация.
+
+    Ловит кластеры сканеров (3+ разные сети за 60 сек). Реальные визиты
+    одиночные, поэтому ложные срабатывания практически исключены.
+    """
+    if not ip:
+        return False
+    net = '.'.join(ip.split('.')[:3])
+    now = time.time()
+    try:
+        _burst_log[:] = [(t, n) for t, n in _burst_log if now - t <= window]
+        _burst_log.append((now, net))
+    except Exception:
+        return False
+    return len({n for _, n in _burst_log}) >= min_nets
+
+
 @app.route('/pixel')
 def pixel():
     page = request.args.get('page', '/')
@@ -810,6 +831,9 @@ def pixel():
     if screen and not is_bot(ua) and not is_internal(ip) and rate_limit(f'visit:{ip}', 60, 3600):
         if is_cloud_ip(ip):
             record_bot_hit(page, ua, kind='cloud-ip')
+            return Response(PIXEL_GIF, mimetype='image/gif')
+        if is_burst_bot(ip):
+            record_bot_hit(page, ua, kind='burst')
             return Response(PIXEL_GIF, mimetype='image/gif')
         visits = load_visits()
         visits.append({
@@ -845,6 +869,9 @@ def visit():
     if data.get('screen') and not is_bot(ua) and not is_skipped(real_ip()) and rate_limit(f'visit:{real_ip()}', 60, 3600):
         if is_cloud_ip(real_ip()):
             record_bot_hit(page, ua, kind='cloud-ip')
+            return jsonify({'ok': True})
+        if is_burst_bot(real_ip()):
+            record_bot_hit(page, ua, kind='burst')
             return jsonify({'ok': True})
         visits = load_visits()
         visits.append({
@@ -1055,6 +1082,7 @@ def api_stats():
         'bot_hits_cloud_today': sum(
             1 for b in bot_hits
             if b['date'].startswith(today_str) and b.get('kind') == 'cloud-ip'),
+        'bot_hits_burst': sum(1 for b in bot_hits if b.get('kind') == 'burst'),
         'bot_ips': len(set(b['ip'] for b in bot_hits)),
         'pages': [{'path': p, 'count': c} for p, c in page_counts],
         'devices': [{'type': d, 'count': c} for d, c in device_counts.items()],
