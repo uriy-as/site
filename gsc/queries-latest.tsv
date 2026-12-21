@@ -1,4 +1,4 @@
-###META###	sc-domain:uriy-as.org	2026-09-21	2026-12-20
+###META###	sc-domain:uriy-as.org	2026-09-22	2026-12-21
 ###QUERIES_90###
 GSCQ	90	поддержка сайта цена	126	1	57.7
 GSCQ	90	поддержка сайта стоимость в месяц	126	0	55.8
@@ -240,7 +240,6 @@ GSCQ	90	заказать телеграм бота цена	2	0	64
 GSCQ	90	замовити сайт харків	2	0	67
 GSCQ	90	информационная поддержка сайта стоимость	2	0	61
 GSCQ	90	как выбрать хостинг для интернет магазина	2	0	82.5
-GSCQ	90	как выбрать хостинг для своего сайта	2	0	96.5
 GSCQ	90	ключ разработка сайта цена	2	0	49
 GSCQ	90	купить телеграм бота цена	2	0	56.5
 GSCQ	90	лендинг заказать цена	2	0	51
@@ -377,6 +376,7 @@ GSCQ	90	изготовление сайтов харьков	1	0	84
 GSCQ	90	ии чат бот для общения	1	0	100
 GSCQ	90	интеграция telegram	1	0	82
 GSCQ	90	как выбрать хостинг для сайта	1	0	88
+GSCQ	90	как выбрать хостинг для своего сайта	1	0	95
 GSCQ	90	как правильно оптимизировать сайт	1	0	82
 GSCQ	90	какой тип хостинга подходит для вашего сайта	1	0	96
 GSCQ	90	какой хостинг лучше выбрать для сайта	1	0	86
@@ -406,7 +406,6 @@ GSCQ	90	поддержка сайта цена москва	1	0	68
 GSCQ	90	поисковая оптимизация веб сайтов	1	0	89
 GSCQ	90	пошаговая seo оптимизация	1	0	40
 GSCQ	90	прайс обслуживание сайта	1	0	15
-GSCQ	90	признаки плохого дизайна сайта	1	0	31
 GSCQ	90	пример чат бота	1	0	54
 GSCQ	90	продажа телеграмм ботов	1	0	55
 GSCQ	90	продажа чат ботов	1	0	57
@@ -497,29 +496,29 @@ GSCQ	90	что такое seo	1	0	91
 GSCQ	90	экспресс лендинг под ключ	1	0	50
 GSCQ	90	інтернет провайдери харків	1	0	1
 ###QUERIES_28###
-GSCQ	28	поддержка сайта стоимость в месяц	115	0	54.7
+GSCQ	28	поддержка сайта стоимость в месяц	114	0	54.3
 GSCQ	28	поддержка сайта цена	101	0	52.1
 GSCQ	28	сколько стоит поддержка сайта в месяц	73	0	46.1
 GSCQ	28	сколько стоит поддержка сайта	62	0	57.6
 GSCQ	28	поддержка сайта тарифы	58	0	61.6
 GSCQ	28	лендинг под ключ	54	0	55.6
-GSCQ	28	как влияет ssl сертификат на продвижение сайта	49	0	24.2
 GSCQ	28	поддержка сайта стоимость	49	0	59.1
-GSCQ	28	влияние ssl сертификата на продвижение сайта	43	0	10
-GSCQ	28	оптимизация web сайта	41	0	87
+GSCQ	28	как влияет ssl сертификат на продвижение сайта	48	0	24.1
+GSCQ	28	влияние ssl сертификата на продвижение сайта	42	0	10.0
 GSCQ	28	стоимость поддержки сайта	41	0	56.5
+GSCQ	28	оптимизация web сайта	40	0	87.0
 GSCQ	28	цена поддержки сайта	36	0	52.2
 GSCQ	28	поддержка сайта цена в месяц	35	0	51.1
 GSCQ	28	поддержка сайтов цена	30	0	57.8
-GSCQ	28	интеграция телеграм бота с crm	26	0	50.9
 GSCQ	28	лендинг под ключ цена	26	0	41.8
 GSCQ	28	стоимость поддержки сайта в месяц	26	0	48.0
+GSCQ	28	интеграция телеграм бота с crm	24	0	50.1
 GSCQ	28	обслуживание сайта цена	23	0	61.1
 GSCQ	28	техподдержка сайта стоимость	23	0	62.1
-GSCQ	28	ssl продвижение сайта	22	0	39.1
 GSCQ	28	оптимизация нового сайта	22	0	82.4
 GSCQ	28	сопровождение сайта цена в месяц	22	0	46.8
 GSCQ	28	техническая поддержка сайта тарифы	22	0	53.3
+GSCQ	28	ssl продвижение сайта	21	0	36.8
 GSCQ	28	turnkey seo hosting	20	0	49.9
 GSCQ	28	купить лендинг под ключ	20	0	56.0
 GSCQ	28	seo оптимизация сайта	19	0	85.2
@@ -531,7 +530,6 @@ GSCQ	28	стоимость технической поддержки сайта	
 GSCQ	28	техподдержка сайта цена	18	0	54.4
 GSCQ	28	сколько стоит обслуживание сайта	17	0	52.3
 GSCQ	28	оптимизация сайта	16	0	86.8
-GSCQ	28	поддержка сайтов стоимость	15	0	48.9
 GSCQ	28	сколько стоит обслуживание сайта в месяц	15	0	37.9
 GSCQ	28	стоимость лендинга под ключ	15	0	46.7
 GSCQ	28	техническая поддержка сайта стоимость	15	0	61.7
@@ -542,34 +540,35 @@ GSCQ	28	поддержание сайта цены	14	0	59.9
 GSCQ	28	сколько стоит техподдержка сайта	14	0	57.6
 GSCQ	28	советы по оптимизации сайта	14	0	85.1
 GSCQ	28	создание сайта на тильде цена	14	0	41.4
+GSCQ	28	поддержка сайтов стоимость	13	0	46.8
 GSCQ	28	поддержка сайтов цена в месяц	13	0	49.6
 GSCQ	28	стоимость лендинга под ключ цена	13	0	52.6
 GSCQ	28	техническая поддержка сайта цена	13	0	58.4
 GSCQ	28	доработка сайта цена	12	0	32.5
-GSCQ	28	разработка сайтов харьков цена	12	0	69.3
 GSCQ	28	стоимость поддержки сайта в месяц рублей	12	0	62.1
 GSCQ	28	crm для телеграм	11	0	46.9
 GSCQ	28	доработка сайта стоимость	11	0	34.1
 GSCQ	28	обслуживание сайта стоимость	11	0	44.5
 GSCQ	28	обслуживание сайта тарифы	11	0	31.4
 GSCQ	28	crm система для телеграм	10	0	52.3
+GSCQ	28	разработка сайтов харьков цена	10	0	68.9
 GSCQ	28	сделать сайт на тильде цена	10	0	40
 GSCQ	28	создание и поддержка сайта стоимость	10	0	60.7
 GSCQ	28	стоимость создания сайта на тильде	10	0	33.4
 GSCQ	28	turnkey website development	9	0	19.1
 GSCQ	28	оптимизация контента сайта	9	0	84.7
-GSCQ	28	оптимизация сайта это	9	0	87
 GSCQ	28	разработка сайта на тильде цена	9	0	37.8
 GSCQ	28	сколько стоит разработка сайта на тильде	9	0	35.6
-GSCQ	28	telegram marketing strategies	8	0	61.1
-GSCQ	28	какой выбрать хостинг для сайта	8	0	86.1
 GSCQ	28	лендинг цена москва под ключ	8	0	61.1
 GSCQ	28	обслуживание сайта стоимость услуги	8	0	60.4
+GSCQ	28	оптимизация сайта это	8	0	86
 GSCQ	28	поддержание сайта стоимость	8	0	50.9
 GSCQ	28	сколько стоит сайт в 2026	8	0	35.4
 GSCQ	28	сколько стоит создание сайта на тильде	8	0	42.5
 GSCQ	28	создание сайта харьков цена	8	0	72.4
 GSCQ	28	crm telegram	7	0	65.7
+GSCQ	28	telegram marketing strategies	7	0	60.7
+GSCQ	28	какой выбрать хостинг для сайта	7	0	85.4
 GSCQ	28	обслуживание сайта стоимость в месяц	7	0	46
 GSCQ	28	поддержка сайта компании цены	7	0	61.7
 GSCQ	28	поддержка цена	7	0	68.1
@@ -670,15 +669,12 @@ GSCQ	28	телеграм бот под ключ	3	0	48.7
 GSCQ	28	телеграм бот срм	3	0	8.3
 GSCQ	28	техническая поддержка сайта сколько стоит	3	0	32.7
 GSCQ	28	цена доработки сайта	3	0	38.7
-GSCQ	28	чат	3	0	1
 GSCQ	28	чат бот с ии для бизнеса	3	0	38.7
 GSCQ	28	чат бот с искусственным интеллектом	3	0	30.3
 GSCQ	28	чат боты	3	0	5
 GSCQ	28	чат-бот с продаж	3	0	53
-GSCQ	28	ako vybrať hosting	2	0	90.5
 GSCQ	28	crm для telegram	2	0	56
 GSCQ	28	crm телеграм	2	0	58
-GSCQ	28	rate of website	2	0	16
 GSCQ	28	seo for beginners	2	0	29.5
 GSCQ	28	seo optimization steps	2	0	56
 GSCQ	28	seo оптимизация 2016	2	0	90.5
@@ -696,12 +692,10 @@ GSCQ	28	заказать сайт под ключ харьков	2	0	38.5
 GSCQ	28	заказать телеграм бота цена	2	0	64
 GSCQ	28	замовити сайт харків	2	0	67
 GSCQ	28	информационная поддержка сайта стоимость	2	0	61
-GSCQ	28	как выбрать хостинг для интернет магазина	2	0	82.5
 GSCQ	28	ключ разработка сайта цена	2	0	49
 GSCQ	28	купить телеграм бота цена	2	0	56.5
 GSCQ	28	лендинг заказать цена	2	0	51
 GSCQ	28	лендинг купить цена	2	0	65
-GSCQ	28	нужен телеграм бот для бизнеса заказать разработку	2	0	8.5
 GSCQ	28	одностраничный сайт визитка цена	2	0	61
 GSCQ	28	оптимизация контента для сайта	2	0	84.5
 GSCQ	28	оптимизация сайтов	2	0	93
@@ -726,7 +720,6 @@ GSCQ	28	создание сайта на тильде стоимость	2	0	50
 GSCQ	28	создание сайтов на тильде цена	2	0	58
 GSCQ	28	создание сайтов тильда цена	2	0	19.5
 GSCQ	28	создание сайтов харьков	2	0	77
-GSCQ	28	создание сайтов харьков цена	2	0	68
 GSCQ	28	создание телеграм бота цена	2	0	51.5
 GSCQ	28	создать мини приложение в телеграм под ключ	2	0	68
 GSCQ	28	сопровождение сайта цена	2	0	71.5
@@ -751,6 +744,7 @@ GSCQ	28	цена сайта под ключ изготовление	2	0	74
 GSCQ	28	цена создания сайта визитки	2	0	56.5
 GSCQ	28	цена телеграм бота	2	0	38
 GSCQ	28	цены на поддержку сайта	2	0	96.5
+GSCQ	28	чат	2	0	1
 GSCQ	28	чат бот для бизнеса цена	2	0	52
 GSCQ	28	чат бот телеграм цена	2	0	44.5
 GSCQ	28	хостинг сайта	1	1	75
@@ -763,6 +757,7 @@ GSCQ	28	crm на базе telegram	1	0	9
 GSCQ	28	how to create a telegram channel for business	1	0	11
 GSCQ	28	how to do seo optimization for website	1	0	64
 GSCQ	28	nudify bots	1	0	67
+GSCQ	28	rate of website	1	0	16
 GSCQ	28	robots txt allow and disallow	1	0	46
 GSCQ	28	seo telegram	1	0	23
 GSCQ	28	seo оптимизации сайта	1	0	85
@@ -786,7 +781,6 @@ GSCQ	28	webstudio	1	0	7
 GSCQ	28	what makes a website bad	1	0	46
 GSCQ	28	администрирование сайта цена в месяц	1	0	49
 GSCQ	28	бот для продаж в телеграм с ии	1	0	46
-GSCQ	28	веб сайт стоимость	1	0	106
 GSCQ	28	доработка сайта сколько стоит	1	0	27
 GSCQ	28	заказать доработку сайта цена	1	0	56
 GSCQ	28	заказать лендинг харьков	1	0	83
@@ -861,6 +855,7 @@ GSCQ	28	создание интернет сайта цены	1	0	62
 GSCQ	28	создание оптимизация сайта	1	0	88
 GSCQ	28	создание сайта на тильде цены	1	0	72
 GSCQ	28	создание сайтов на tilda цена	1	0	28
+GSCQ	28	создание сайтов харьков цена	1	0	63
 GSCQ	28	создать сайт визитку цена	1	0	55
 GSCQ	28	создать сайт на тильде стоимость	1	0	26
 GSCQ	28	создать сайт под ключ цена	1	0	60
@@ -902,183 +897,132 @@ GSCQ	28	цена создания сайта под ключ	1	0	56
 GSCQ	28	чат бот для бизнеса заказать	1	0	67
 GSCQ	28	чат бот для бизнеса купить	1	0	55
 GSCQ	28	чат бот купить для бизнеса	1	0	69
-GSCQ	28	чат бот пример	1	0	60
 GSCQ	28	чат боты для бизнеса заказать	1	0	71
-GSCQ	28	чат боты примеры	1	0	96
-GSCQ	28	чат-боты для бизнеса примеры	1	0	94
 GSCQ	28	что входит в разработку лендинга под ключ	1	0	59
 GSCQ	28	что значит seo	1	0	4
-GSCQ	28	что такое сео оптимизация сайта	1	0	88
 GSCQ	28	экспресс лендинг под ключ	1	0	50
 ###QUERIES_7###
-GSCQ	7	поддержка сайта стоимость в месяц	16	0	45.4
-GSCQ	7	влияние ssl сертификата на продвижение сайта	15	0	6.4
-GSCQ	7	как влияет ssl сертификат на продвижение сайта	11	0	21.8
-GSCQ	7	поддержка сайта стоимость	11	0	64.1
-GSCQ	7	лендинг под ключ	9	0	42.4
-GSCQ	7	оптимизация веб сайта	9	0	87.4
-GSCQ	7	поддержка сайта цена	9	0	41.9
-GSCQ	7	сколько стоит поддержка сайта	9	0	45.3
-GSCQ	7	сколько стоит поддержка сайта в месяц	9	0	39.7
-GSCQ	7	стоимость поддержки сайта	8	0	48.5
-GSCQ	7	оптимизация web сайта	7	0	88.1
-GSCQ	7	оптимизация сайта	7	0	84.4
-GSCQ	7	лендинг под ключ цена	6	0	52.2
+GSCQ	7	влияние ssl сертификата на продвижение сайта	13	0	6.5
+GSCQ	7	поддержка сайта стоимость в месяц	10	0	45.8
+GSCQ	7	оптимизация веб сайта	7	0	88
+GSCQ	7	стоимость поддержки сайта	6	0	47.2
 GSCQ	7	telegram бот с нейросетью под ключ	5	0	71
-GSCQ	7	обслуживание сайта стоимость	5	0	38.6
-GSCQ	7	обслуживание сайта цена	5	0	37.2
-GSCQ	7	оптимизация страниц сайта	5	0	88
-GSCQ	7	поддержка сайта тарифы	5	0	55.8
-GSCQ	7	поддержка сайта цена в месяц	5	0	47.4
-GSCQ	7	техническая поддержка сайта тарифы	5	0	32
-GSCQ	7	seo оптимизация веб сайта	4	0	79.5
-GSCQ	7	seo оптимизация сайта	4	0	80.8
-GSCQ	7	ssl продвижение сайта	4	0	19.8
-GSCQ	7	turnkey seo hosting	4	0	22.2
-GSCQ	7	купить лендинг под ключ	4	0	49.8
-GSCQ	7	обслуживание сайта в месяц цена	4	0	33.8
-GSCQ	7	оптимизация нового сайта	4	0	77.2
-GSCQ	7	оптимизация сайта seo	4	0	79
-GSCQ	7	сделать сайт на тильде цена	4	0	24.2
-GSCQ	7	сколько стоит лендинг под ключ	4	0	37.8
-GSCQ	7	сколько стоит сайт в 2026	4	0	36
-GSCQ	7	стоимость поддержки сайта в месяц	4	0	42.5
-GSCQ	7	техподдержка сайта цена	4	0	45.2
-GSCQ	7	цена поддержки сайта	4	0	43.2
-GSCQ	7	доработка сайта цена	3	0	22.3
-GSCQ	7	заказать лендинг под ключ цена	3	0	49.7
-GSCQ	7	заказать телеграм бота	3	0	44.3
+GSCQ	7	как влияет ssl сертификат на продвижение сайта	5	0	21.8
+GSCQ	7	оптимизация сайта	5	0	88.4
+GSCQ	7	поддержка сайта цена	5	0	36
+GSCQ	7	сколько стоит поддержка сайта в месяц	5	0	40.2
+GSCQ	7	лендинг под ключ	4	0	48
+GSCQ	7	оптимизация web сайта	4	0	85.5
+GSCQ	7	оптимизация страниц сайта	4	0	85.5
+GSCQ	7	поддержка сайта стоимость	4	0	71
+GSCQ	7	сколько стоит поддержка сайта	4	0	40.8
+GSCQ	7	техническая поддержка сайта тарифы	4	0	24.5
+GSCQ	7	seo оптимизация сайта	3	0	84
+GSCQ	7	turnkey seo hosting	3	0	20.7
 GSCQ	7	лендинг под ключ 10000 рублей	3	0	51.3
-GSCQ	7	обслуживание сайта стоимость в месяц	3	0	39.3
-GSCQ	7	обслуживание сайта стоимость услуги	3	0	59
-GSCQ	7	оптимизация сео	3	0	88
-GSCQ	7	поддержание сайта цены	3	0	56
-GSCQ	7	поддержка сайтов цена	3	0	53.7
-GSCQ	7	разработка сайта на тильде цена	3	0	35
-GSCQ	7	сайт на tilda цена	3	0	29.3
-GSCQ	7	сколько стоит разработка сайта на тильде	3	0	30
-GSCQ	7	сколько стоит хороший сайт под ключ	3	0	49.3
 GSCQ	7	советы по оптимизации сайта	3	0	87.3
-GSCQ	7	создание сайта на tilda стоимость	3	0	23.3
-GSCQ	7	создание сайта на тильде цена	3	0	55.3
 GSCQ	7	сопровождение сайта цена в месяц	3	0	45.7
 GSCQ	7	стоимость технической поддержки сайта	3	0	21
-GSCQ	7	телеграм бот срм	3	0	8.3
+GSCQ	7	цена поддержки сайта	3	0	42.7
 GSCQ	7	seo оптимизация самоучитель	2	0	87
-GSCQ	7	seo семантическая оптимизация	2	0	81
-GSCQ	7	turnkey website development	2	0	18.5
-GSCQ	7	веб студия поддержка сайта цена	2	0	74
-GSCQ	7	доработка сайта стоимость	2	0	27
-GSCQ	7	купить сайт под ключ цена	2	0	57.5
-GSCQ	7	обслуживание сайта тарифы	2	0	26.5
-GSCQ	7	обслуживание сайта цена в месяц	2	0	39.5
-GSCQ	7	оптимизация контента сайта	2	0	85
-GSCQ	7	поддержка сайтов прайс лист	2	0	58.5
-GSCQ	7	поддержка сайтов стоимость	2	0	27.5
-GSCQ	7	поддержка сайтов цена в месяц	2	0	42.5
-GSCQ	7	сайт на тильде стоимость	2	0	22.5
-GSCQ	7	сайт на тильде цена	2	0	11
-GSCQ	7	сколько стоит заказать сайт на тильде	2	0	20
+GSCQ	7	доработка сайта цена	2	0	24.5
+GSCQ	7	заказать телеграм бота	2	0	44
+GSCQ	7	обслуживание сайта стоимость	2	0	27
+GSCQ	7	обслуживание сайта стоимость в месяц	2	0	39
+GSCQ	7	обслуживание сайта цена	2	0	42.5
+GSCQ	7	поддержание сайта цены	2	0	55.5
+GSCQ	7	поддержка сайта тарифы	2	0	55.5
+GSCQ	7	поддержка сайта цена в месяц	2	0	49
+GSCQ	7	поддержка сайтов цена	2	0	52.5
+GSCQ	7	сайт на tilda цена	2	0	29
+GSCQ	7	сделать сайт на тильде цена	2	0	20
 GSCQ	7	сколько стоит обслуживание сайта	2	0	37
-GSCQ	7	сколько стоит сайт под ключ	2	0	50
+GSCQ	7	сколько стоит сайт в 2026	2	0	33.5
 GSCQ	7	сколько стоит сделать сайт для интернет магазина на тильде	2	0	6
 GSCQ	7	сколько стоит сделать сайт на тильде	2	0	34
-GSCQ	7	сколько стоит создание сайта на тильде	2	0	27
-GSCQ	7	создание и поддержка сайта стоимость	2	0	46
+GSCQ	7	создание сайта на тильде цена	2	0	49
 GSCQ	7	создание сайтов тильда цена	2	0	19.5
-GSCQ	7	создать сайт на тильде цена	2	0	16.5
 GSCQ	7	стоимость обслуживания сайта	2	0	37.5
-GSCQ	7	стоимость поддержки сайта в месяц рублей	2	0	71
+GSCQ	7	стоимость поддержки сайта в месяц	2	0	41.5
 GSCQ	7	стоимость сайта на тильде создание	2	0	73.5
 GSCQ	7	стоимость создания сайта	2	0	49.5
-GSCQ	7	стоимость создания сайта на тильде	2	0	34.5
-GSCQ	7	техническая оптимизация сайта seo	2	0	71.5
-GSCQ	7	техподдержка сайта стоимость	2	0	78
 GSCQ	7	цена сайта под ключ	2	0	48.5
-GSCQ	7	чат боты	2	0	7
-GSCQ	7	ako vybrat hosting	1	0	73
-GSCQ	7	crm для телеграм	1	0	18
-GSCQ	7	crm система в телеграм	1	0	84
 GSCQ	7	crm система для телеграм	1	0	60
 GSCQ	7	how to create a telegram channel for business	1	0	11
-GSCQ	7	seo оптимизации сайта	1	0	85
 GSCQ	7	seo оптимизация 2016	1	0	86
-GSCQ	7	seo оптимизация web сайта	1	0	98
 GSCQ	7	seo оптимизация для начинающих	1	0	74
 GSCQ	7	seo оптимизация на уеб сайт	1	0	6
+GSCQ	7	ssl продвижение сайта	1	0	11
 GSCQ	7	ssl сертификат seo	1	0	24
-GSCQ	7	telegram bot marketing automation platforms	1	0	43
 GSCQ	7	telegram channel for business	1	0	35
-GSCQ	7	telegram crm	1	0	6
 GSCQ	7	telegram marketing strategies	1	0	63
 GSCQ	7	tilda стоимость сайта	1	0	22
-GSCQ	7	заказать сайт ключ цена	1	0	52
+GSCQ	7	turnkey website development	1	0	17
+GSCQ	7	веб студия поддержка сайта цена	1	0	57
+GSCQ	7	доработка сайта стоимость	1	0	29
 GSCQ	7	заказать сайт на тильде цена	1	0	23
-GSCQ	7	заказать чат бота в телеграмме	1	0	38
-GSCQ	7	интеграция telegram	1	0	82
 GSCQ	7	информационная поддержка сайта стоимость	1	0	54
 GSCQ	7	комплексная поддержка сайта стоимость	1	0	73
-GSCQ	7	купить сайт цена	1	0	36
+GSCQ	7	купить лендинг под ключ	1	0	49
+GSCQ	7	купить сайт под ключ цена	1	0	58
 GSCQ	7	лендинг под ключ до 40000 рублей	1	0	41
+GSCQ	7	лендинг под ключ цена	1	0	79
 GSCQ	7	лендинг под ключ это	1	0	50
-GSCQ	7	обслуживание сайта цена стоимость	1	0	53
-GSCQ	7	оптимизация контента для сайта	1	0	81
-GSCQ	7	оптимизация контента на сайте	1	0	82
+GSCQ	7	обслуживание сайта в месяц цена	1	0	34
+GSCQ	7	обслуживание сайта стоимость услуги	1	0	60
+GSCQ	7	обслуживание сайта тарифы	1	0	13
+GSCQ	7	обслуживание сайта цена в месяц	1	0	43
+GSCQ	7	оптимизация контента сайта	1	0	84
+GSCQ	7	оптимизация нового сайта	1	0	96
 GSCQ	7	оптимизация сайта поисковая оптимизация	1	0	89
-GSCQ	7	оптимизировать сайт	1	0	82
-GSCQ	7	поддержание сайта стоимость	1	0	38
 GSCQ	7	поддержка web сайта цена	1	0	28
 GSCQ	7	поддержка сайта сколько стоит	1	0	95
-GSCQ	7	поддержка сайта цены	1	0	48
 GSCQ	7	поддержка сайтов месяц	1	0	57
+GSCQ	7	поддержка сайтов прайс лист	1	0	59
+GSCQ	7	поддержка сайтов стоимость	1	0	11
 GSCQ	7	поддержка сайтов тарифы	1	0	13
+GSCQ	7	поддержка сайтов цена в месяц	1	0	48
 GSCQ	7	поддержка сайтов цена в регионе москва	1	0	68
 GSCQ	7	поддержка цена	1	0	50
 GSCQ	7	прайс обслуживание сайта	1	0	15
 GSCQ	7	продажа телеграмм ботов	1	0	55
-GSCQ	7	продажа чат ботов	1	0	57
-GSCQ	7	разработка лендинга под ключ цена	1	0	47
+GSCQ	7	разработка сайта на тильде цена	1	0	26
+GSCQ	7	сайт на тильде цена	1	0	6
 GSCQ	7	сайт с нуля под ключ цена	1	0	53
 GSCQ	7	сайт тильда цена	1	0	3
-GSCQ	7	сколько стоит доработка сайта	1	0	33
-GSCQ	7	сколько стоит обслуживание сайта в месяц	1	0	28
+GSCQ	7	сколько стоит лендинг под ключ	1	0	42
+GSCQ	7	сколько стоит разработка сайта на тильде	1	0	18
 GSCQ	7	сколько стоит сайт на тильде под ключ	1	0	6
-GSCQ	7	сколько стоит сайт создать	1	0	97
-GSCQ	7	сколько стоит сделать сайт визитку	1	0	47
-GSCQ	7	сколько стоит создать сайт	1	0	95
+GSCQ	7	сколько стоит сайт под ключ	1	0	50
+GSCQ	7	сколько стоит создание сайта на тильде	1	0	11
 GSCQ	7	сколько стоит создать сайт на тильде	1	0	23
 GSCQ	7	сколько стоит техподдержка сайта	1	0	52
+GSCQ	7	сколько стоит хороший сайт под ключ	1	0	51
 GSCQ	7	сколько стоят боты в телеграмме	1	0	43
+GSCQ	7	создание и поддержка сайта стоимость	1	0	39
+GSCQ	7	создание сайта на tilda стоимость	1	0	21
 GSCQ	7	создание сайта на тильде цена под ключ	1	0	11
 GSCQ	7	создание сайта на тильде цены	1	0	72
-GSCQ	7	создание сайта харьков цена	1	0	82
 GSCQ	7	создание сайтов ключ цена	1	0	53
 GSCQ	7	создание сайтов на тильде цена	1	0	72
-GSCQ	7	создать сайт на тильде стоимость	1	0	26
+GSCQ	7	создать сайт на тильде цена	1	0	10
 GSCQ	7	способы оптимизации сайта	1	0	93
-GSCQ	7	срм в телеграмме что это	1	0	2
-GSCQ	7	срм телеграм	1	0	10
-GSCQ	7	стоимость лендинга под ключ	1	0	37
-GSCQ	7	стоимость лендинга под ключ цена	1	0	43
-GSCQ	7	стоимость разработки сайта на tilda	1	0	39
-GSCQ	7	стоимость разработки сайта на тильде	1	0	36
-GSCQ	7	стоимость сайта на тильде	1	0	36
+GSCQ	7	стоимость поддержки сайта в месяц рублей	1	0	48
 GSCQ	7	стоимость сайта под ключ цена	1	0	49
 GSCQ	7	телеграм бот заказать	1	0	45
-GSCQ	7	телеграм бот под ключ	1	0	54
 GSCQ	7	телеграмм бот цена	1	0	47
+GSCQ	7	техподдержка сайта стоимость	1	0	96
+GSCQ	7	техподдержка сайта цена	1	0	18
 GSCQ	7	услуги по доработке сайта	1	0	13
-GSCQ	7	цена доработки сайта	1	0	38
 GSCQ	7	цена сайта на тильде под ключ	1	0	28
-GSCQ	7	цена сайта под ключ изготовление	1	0	55
-GSCQ	7	цена создания сайта	1	0	98
+GSCQ	7	чат боты	1	0	7
 GSCQ	7	что входит в разработку лендинга под ключ	1	0	59
 GSCQ	7	что такое оптимизация сайта	1	0	92
 GSCQ	7	экспресс лендинг под ключ	1	0	50
 ###PAGES_90###
 GSCP	https://uriy-as.org/podderzhka-sayta-cena.html	991	8	52.8
 GSCP	https://uriy-as.org/blog/skolko-stoit-podderzhka-sayta.html	396	11	65.6
-GSCP	https://uriy-as.org/blog/seo-optimizatsiya-sayta.html	309	0	83.1
+GSCP	https://uriy-as.org/blog/seo-optimizatsiya-sayta.html	307	0	83.6
 GSCP	https://uriy-as.org/landing-page-pod-klyuch.html	221	0	51.6
 GSCP	https://uriy-as.org/cena-sayta-na-tilde.html	151	0	36.3
 GSCP	https://uriy-as.org/vliyanie-ssl-na-seo.html	133	0	24.7
@@ -1086,65 +1030,64 @@ GSCP	https://uriy-as.org/telegram-bot-crm.html	118	0	41.4
 GSCP	https://uriy-as.org/sozdanie-saytov-kharkov.html	108	0	66.0
 GSCP	https://uriy-as.org/en/blog/how-much-website-maintenance-cost.html	77	0	69.4
 GSCP	https://uriy-as.org/en/blog/telegram-channel-strategy.html	69	1	33.5
-GSCP	https://uriy-as.org/blog/kak-vybrat-hosting.html	67	1	59.8
-GSCP	https://uriy-as.org/blog/skolko-stoit-sait.html	66	0	45.0
-GSCP	https://uriy-as.org/	61	2	3.1
+GSCP	https://uriy-as.org/blog/kak-vybrat-hosting.html	65	1	60.1
+GSCP	https://uriy-as.org/blog/skolko-stoit-sait.html	64	0	46.2
+GSCP	https://uriy-as.org/	60	2	3.1
 GSCP	https://uriy-as.org/en/blog/seo-optimization-guide.html	57	0	50.9
 GSCP	https://uriy-as.org/cena-sayta-pod-klyuch.html	55	0	60.2
 GSCP	https://uriy-as.org/cena-sayta-vizitki.html	48	0	53.4
 GSCP	https://uriy-as.org/integraciya-crm-telegram-bota.html	48	0	55.1
-GSCP	https://uriy-as.org/blog/telegram-bot-avtomatizatsiya-prodazh.html	43	0	41.2
 GSCP	https://uriy-as.org/chat-bot-dlya-biznesa-primery.html	43	0	76.7
 GSCP	https://uriy-as.org/en/blog/turnkey-website-development.html	43	0	30.4
+GSCP	https://uriy-as.org/blog/telegram-bot-avtomatizatsiya-prodazh.html	42	0	41.9
 GSCP	https://uriy-as.org/blog/sayt-za-5-dney.html	38	5	9.0
-GSCP	https://uriy-as.org/blog/kak-zakazat-telegram-bota.html	36	1	44.8
 GSCP	https://uriy-as.org/dorabotka-sayta.html	36	0	33.9
+GSCP	https://uriy-as.org/blog/kak-zakazat-telegram-bota.html	35	1	45.9
 GSCP	https://uriy-as.org/chat-bot-dlya-biznesa-cena.html	35	0	54.9
 GSCP	https://uriy-as.org/cena-telegram-bota.html	34	0	44.5
-GSCP	https://uriy-as.org/blog/formatirovanie-statey-telegram.html	33	1	8.0
-GSCP	https://uriy-as.org/en/	31	0	4.7
+GSCP	https://uriy-as.org/blog/formatirovanie-statey-telegram.html	31	1	8.1
 GSCP	https://uriy-as.org/en/blog/telegram-bot-vs-website.html	31	0	12.5
-GSCP	https://uriy-as.org/en/blog/formatting-telegram-articles.html	25	0	8.6
-GSCP	https://uriy-as.org/en/articles.html	24	0	15.5
+GSCP	https://uriy-as.org/en/	30	0	4.8
+GSCP	https://uriy-as.org/en/blog/formatting-telegram-articles.html	24	0	8.5
+GSCP	https://uriy-as.org/en/articles.html	23	0	16.0
 GSCP	https://uriy-as.org/en/blog/seo-for-beginners.html	22	0	9.5
 GSCP	https://uriy-as.org/en/blog/10-website-mistakes.html	21	0	32.2
-GSCP	https://uriy-as.org/en/portfolio.html	21	0	5.0
-GSCP	https://uriy-as.org/articles.html	19	0	19.4
-GSCP	https://uriy-as.org/portfolio.html	19	0	4.2
+GSCP	https://uriy-as.org/en/portfolio.html	20	0	4.9
 GSCP	https://uriy-as.org/en/blog/ai-bots-capabilities.html	18	1	38.6
-GSCP	https://uriy-as.org/en/services.html	18	0	5.1
-GSCP	https://uriy-as.org/blog/ai-boty-vozmozhnosti.html	17	0	30.6
-GSCP	https://uriy-as.org/privacy.html	16	1	4.2
+GSCP	https://uriy-as.org/articles.html	18	0	20.3
+GSCP	https://uriy-as.org/portfolio.html	18	0	4.2
+GSCP	https://uriy-as.org/en/services.html	17	0	4.9
+GSCP	https://uriy-as.org/blog/ai-boty-vozmozhnosti.html	16	0	32.2
+GSCP	https://uriy-as.org/privacy.html	15	1	4.1
 GSCP	https://uriy-as.org/telegram-bot-pod-klyuch.html	15	0	54.5
-GSCP	https://uriy-as.org/en/blog/how-to-order-telegram-bot.html	13	0	17.1
 GSCP	https://uriy-as.org/en/blog/how-much-does-website-cost.html	12	0	40.1
+GSCP	https://uriy-as.org/en/blog/how-to-order-telegram-bot.html	12	0	17.7
 GSCP	https://uriy-as.org/bot-prodazh-telegram-s-ii.html	11	1	24
 GSCP	https://uriy-as.org/blog/ceny-konkurentov-2026.html	11	0	17.8
 GSCP	https://uriy-as.org/en/blog/telegram-bot-sales-automation.html	11	0	52.9
-GSCP	https://uriy-as.org/blog/telegram-bot-ili-sayt.html	10	0	8.2
 GSCP	https://uriy-as.org/bot-prodazh-telegram.html	10	0	32.1
+GSCP	https://uriy-as.org/blog/telegram-bot-ili-sayt.html	9	0	8.2
 GSCP	https://uriy-as.org/en/blog/competitor-prices-2026.html	8	0	30.1
 GSCP	https://uriy-as.org/en/blog/5-signs-bad-website.html	7	0	33.1
 GSCP	https://uriy-as.org/en/blog/telegram-bot-with-ai-for-200.html	7	0	6
 GSCP	https://uriy-as.org/telegram-mini-app.html	7	0	51.9
 GSCP	https://uriy-as.org/cena-internet-magazina.html	6	0	5.2
 GSCP	http://uriy-as.org/	5	0	1
-GSCP	https://uriy-as.org/blog/5-priznakov-plohogo-sayta.html	5	0	18.6
 GSCP	https://uriy-as.org/en/blog/5-mistakes-telegram-content-strategy.html	5	0	21.8
 GSCP	https://uriy-as.org/en/blog/website-in-5-days.html	5	0	9.6
 GSCP	https://uriy-as.org/en/privacy.html	5	0	5
+GSCP	https://uriy-as.org/blog/5-priznakov-plohogo-sayta.html	4	0	15.5
 GSCP	https://uriy-as.org/services.html	4	0	2.5
 GSCP	https://uriy-as.org/blog/chat-bot-dlya-biznesa-kaysy.html	3	0	69
 GSCP	https://uriy-as.org/en/blog/how-to-choose-hosting.html	3	0	10
 GSCP	https://uriy-as.org/kopirajting.html	3	0	39.7
-GSCP	https://uriy-as.org/blog/ssl-sertifikat.html	2	0	1
 GSCP	https://uriy-as.org/blog/telegram-bot-s-ai-za-200.html	2	0	7
 GSCP	https://uriy-as.org/en/blog/ssl-certificate-guide.html	2	0	5.5
 GSCP	https://uriy-as.org/kak-vybrat-domen.html	2	0	86
-GSCP	https://uriy-as.org/blog/10-oshibok-sozdaniya-saita.html	1	0	9
 GSCP	https://uriy-as.org/blog/ekspertnye-stati-prodazhi.html	1	0	10
 GSCP	https://uriy-as.org/blog/nauchnye-stati-prodazhi.html	1	0	8
 GSCP	https://uriy-as.org/blog/seo-dlya-nachinayushchikh.html	1	0	7
+GSCP	https://uriy-as.org/blog/ssl-sertifikat.html	1	0	1
 GSCP	https://uriy-as.org/en/blog/science-articles-sell.html	1	0	6
 GSCP	https://uriy-as.org/nauchnye-stati-dlya-telegram.html	1	0	7
 GSCP	https://uriy-as.org/robots-txt-dlya-sayta.html	1	0	46
@@ -1403,7 +1346,6 @@ GSCQP	заказать сайт в харькове	https://uriy-as.org/sozdanie
 GSCQP	замовити сайт харків	https://uriy-as.org/sozdanie-saytov-kharkov.html	2	0	67
 GSCQP	информационная поддержка сайта стоимость	https://uriy-as.org/podderzhka-sayta-cena.html	2	0	61
 GSCQP	как выбрать хостинг для интернет магазина	https://uriy-as.org/blog/kak-vybrat-hosting.html	2	0	82.5
-GSCQP	как выбрать хостинг для своего сайта	https://uriy-as.org/blog/kak-vybrat-hosting.html	2	0	96.5
 GSCQP	ключ разработка сайта цена	https://uriy-as.org/cena-sayta-pod-klyuch.html	2	0	49
 GSCQP	купить сайт цена	https://uriy-as.org/blog/skolko-stoit-sait.html	2	0	29.5
 GSCQP	купить телеграм бота цена	https://uriy-as.org/cena-telegram-bota.html	2	0	56.5
@@ -1557,6 +1499,7 @@ GSCQP	изготовление сайтов харьков	https://uriy-as.org/s
 GSCQP	ии чат бот для общения	https://uriy-as.org/blog/ai-boty-vozmozhnosti.html	1	0	100
 GSCQP	интеграция telegram	https://uriy-as.org/integraciya-crm-telegram-bota.html	1	0	82
 GSCQP	как выбрать хостинг для сайта	https://uriy-as.org/blog/kak-vybrat-hosting.html	1	0	88
+GSCQP	как выбрать хостинг для своего сайта	https://uriy-as.org/blog/kak-vybrat-hosting.html	1	0	95
 GSCQP	как правильно оптимизировать сайт	https://uriy-as.org/blog/seo-optimizatsiya-sayta.html	1	0	82
 GSCQP	какой тип хостинга подходит для вашего сайта	https://uriy-as.org/blog/kak-vybrat-hosting.html	1	0	96
 GSCQP	какой хостинг лучше выбрать для сайта	https://uriy-as.org/blog/kak-vybrat-hosting.html	1	0	86
@@ -1588,7 +1531,6 @@ GSCQP	поддержка сайтов прайс лист	https://uriy-as.org/bl
 GSCQP	поисковая оптимизация веб сайтов	https://uriy-as.org/blog/seo-optimizatsiya-sayta.html	1	0	89
 GSCQP	пошаговая seo оптимизация	https://uriy-as.org/blog/seo-optimizatsiya-sayta.html	1	0	40
 GSCQP	прайс обслуживание сайта	https://uriy-as.org/podderzhka-sayta-cena.html	1	0	15
-GSCQP	признаки плохого дизайна сайта	https://uriy-as.org/blog/5-priznakov-plohogo-sayta.html	1	0	31
 GSCQP	пример чат бота	https://uriy-as.org/chat-bot-dlya-biznesa-primery.html	1	0	54
 GSCQP	продажа телеграмм ботов	https://uriy-as.org/bot-prodazh-telegram.html	1	0	55
 GSCQP	продажа чат ботов	https://uriy-as.org/bot-prodazh-telegram.html	1	0	57
