@@ -393,50 +393,42 @@ if (form && modal && modalClose) {
             return r;
         }
 
+        function doStart() {
+            if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch(e) {} }
+            // свежий объект на каждый старт — лечит InvalidStateError «зависшего» распознавания
+            if (rec) { try { rec.onend = null; rec.onerror = null; rec.abort(); } catch(e) {} }
+            listening = false;
+            input.value = '';
+            input.placeholder = (window.currentLang === 'en') ? 'Starting microphone...' : 'Запуск микрофона...';
+            rec = createRec();
+            try {
+                rec.start();
+            } catch(err) {
+                micReset();
+                // одна повторная попытка со свежим объектом
+                try {
+                    rec = createRec();
+                    rec.start();
+                } catch(err2) {
+                    showMicError('Микрофон не запустился (' + (err2 && err2.name ? err2.name : 'Unknown') + '). Попробуйте ещё раз.');
+                }
+            }
+            // «часы»: onstart не пришёл за 4 сек = старт завис (обычно нет разрешения)
+            clearWatchdog();
+            startWatchdog = setTimeout(function() {
+                if (!listening) {
+                    try { if (rec) rec.abort(); } catch(e) {}
+                    micReset();
+                    showMicError('Микрофон не отвечает. Проверьте доступ: значок 🔒 рядом с адресом → «Микрофон» → «Разрешить», затем обновите страницу.');
+                }
+            }, 4000);
+        }
+
         micBtn.addEventListener('click', function() {
             if (listening && rec) { try { rec.stop(); } catch(e) {} return; }
-            function doStart() {
-                if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch(e) {} }
-                // свежий объект на каждый старт — лечит InvalidStateError «зависшего» распознавания
-                if (rec) { try { rec.onend = null; rec.onerror = null; rec.abort(); } catch(e) {} }
-                listening = false;
-                input.value = '';
-                input.placeholder = (window.currentLang === 'en') ? 'Starting microphone...' : 'Запуск микрофона...';
-                rec = createRec();
-                try {
-                    rec.start();
-                } catch(err) {
-                    micReset();
-                    // одна повторная попытка со свежим объектом
-                    try {
-                        rec = createRec();
-                        rec.start();
-                    } catch(err2) {
-                        showMicError('Микрофон не запустился (' + (err2 && err2.name ? err2.name : 'Unknown') + '). Попробуйте ещё раз.');
-                    }
-                }
-                // «часы»: onstart не пришёл за 4 сек = старт завис (обычно нет разрешения)
-                clearWatchdog();
-                startWatchdog = setTimeout(function() {
-                    if (!listening) {
-                        try { if (rec) rec.abort(); } catch(e) {}
-                        micReset();
-                        showMicError('Микрофон не отвечает. Проверьте доступ: значок 🔒 рядом с адресом → «Микрофон» → «Разрешить», затем обновите страницу.');
-                    }
-                }, 4000);
-            }
-            // точный ответ при заранее отклонённом разрешении
-            if (navigator.permissions && navigator.permissions.query) {
-                navigator.permissions.query({ name: 'microphone' }).then(function(st) {
-                    if (st.state === 'denied') {
-                        showMicError('Доступ к микрофону запрещён для этого сайта. Разрешите: значок 🔒 рядом с адресом → «Микрофон» → «Разрешить», затем обновите страницу.');
-                        return;
-                    }
-                    doStart();
-                }).catch(function() { doStart(); });
-            } else {
-                doStart();
-            }
+            // стартуем всегда: permissions API может отдавать устаревший кеш (denied после выдачи),
+            // истина — в самом start()/onerror
+            doStart();
         });
     }
 
