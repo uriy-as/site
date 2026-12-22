@@ -186,6 +186,7 @@ if (form && modal && modalClose) {
 
     close.addEventListener('click', function() {
         popup.classList.remove('chat-popup--open');
+        if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch(e) {} }
     });
 
     var pending = false;
@@ -214,6 +215,7 @@ if (form && modal && modalClose) {
             signal: ac.signal
         }).then(function(r) { return r.json(); }).then(function(data) {
             typingEl.innerHTML = escapeHtml(data.reply);
+            speak(data.reply);
             pending = false;
             input.disabled = false;
             input.focus();
@@ -248,6 +250,124 @@ if (form && modal && modalClose) {
         input.disabled = true;
         sendMessage(msg);
     });
+
+    // --- Voice input/output (Web Speech API, всё на клиенте) ---
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var ttsOn = true;
+    try { ttsOn = localStorage.getItem('chat_tts') !== '0'; } catch(e) {}
+    var origPlaceholder = input.placeholder;
+
+    function voiceLang() {
+        return (window.currentLang === 'en') ? 'en-US' : 'ru-RU';
+    }
+
+    function pickVoice(lang) {
+        try {
+            var voices = window.speechSynthesis.getVoices();
+            if (!voices || !voices.length) return null;
+            var prefs = (lang === 'en-US')
+                ? ['Google UK English Female', 'Google US English', 'Microsoft Aria', 'Microsoft Zira']
+                : ['Google русский', 'Google Russian', 'Microsoft Pavel', 'Microsoft Irina'];
+            for (var p = 0; p < prefs.length; p++) {
+                for (var i = 0; i < voices.length; i++) {
+                    if (voices[i].name === prefs[p]) return voices[i];
+                }
+            }
+            var prefix = lang.slice(0, 2).toLowerCase();
+            for (var j = 0; j < voices.length; j++) {
+                if ((voices[j].lang || '').toLowerCase().indexOf(prefix) === 0) return voices[j];
+            }
+        } catch(e) {}
+        return null;
+    }
+
+    function speak(text) {
+        if (!ttsOn || !window.speechSynthesis || !text) return;
+        try {
+            window.speechSynthesis.cancel();
+            var u = new SpeechSynthesisUtterance(text);
+            u.lang = voiceLang();
+            u.rate = 1.05;
+            var v = pickVoice(u.lang);
+            if (v) u.voice = v;
+            window.speechSynthesis.speak(u);
+        } catch(e) {}
+    }
+
+    // прогрев списка голосов (грузятся асинхронно)
+    if (window.speechSynthesis) {
+        try { window.speechSynthesis.getVoices(); } catch(e) {}
+    }
+
+    // Кнопка озвучки ответов
+    if (window.speechSynthesis) {
+        var ttsBtn = document.createElement('button');
+        ttsBtn.type = 'button';
+        ttsBtn.className = 'chat-tts' + (ttsOn ? ' chat-tts--on' : '');
+        ttsBtn.title = 'Озвучка ответов';
+        ttsBtn.setAttribute('aria-label', 'Озвучка ответов');
+        ttsBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+        ttsBtn.addEventListener('click', function() {
+            ttsOn = !ttsOn;
+            try { localStorage.setItem('chat_tts', ttsOn ? '1' : '0'); } catch(e) {}
+            ttsBtn.classList.toggle('chat-tts--on', ttsOn);
+            if (!ttsOn && window.speechSynthesis) window.speechSynthesis.cancel();
+        });
+        form.appendChild(ttsBtn);
+    }
+
+    // Кнопка голосового ввода
+    if (SR) {
+        var micBtn = document.createElement('button');
+        micBtn.type = 'button';
+        micBtn.className = 'chat-mic';
+        micBtn.title = 'Голосовой ввод';
+        micBtn.setAttribute('aria-label', 'Голосовой ввод');
+        micBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>';
+        form.insertBefore(micBtn, input);
+
+        var rec = new SR();
+        var listening = false;
+
+        function micReset() {
+            listening = false;
+            micBtn.classList.remove('chat-mic--listening');
+            input.placeholder = origPlaceholder;
+        }
+
+        rec.interimResults = true;
+        rec.maxAlternatives = 1;
+        rec.onstart = function() {
+            listening = true;
+            micBtn.classList.add('chat-mic--listening');
+            input.placeholder = (window.currentLang === 'en') ? 'Listening...' : 'Говорите...';
+        };
+        rec.onresult = function(e) {
+            var text = '';
+            for (var i = e.resultIndex; i < e.results.length; i++) {
+                text += e.results[i][0].transcript;
+            }
+            input.value = text;
+        };
+        rec.onerror = function() { micReset(); };
+        rec.onend = function() {
+            micReset();
+            var msg = input.value.trim();
+            input.value = '';
+            if (msg && !pending) {
+                pending = true;
+                input.disabled = true;
+                sendMessage(msg);
+            }
+        };
+        micBtn.addEventListener('click', function() {
+            if (listening) { try { rec.stop(); } catch(e) {} return; }
+            if (window.speechSynthesis) window.speechSynthesis.cancel();
+            rec.lang = voiceLang();
+            input.value = '';
+            try { rec.start(); } catch(e) {}
+        });
+    }
 
     function escapeHtml(text) {
         var d = document.createElement('div');

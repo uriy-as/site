@@ -1363,6 +1363,39 @@ body {
     height: 18px;
 }
 
+/* Voice input/output */
+.chat-popup__form .chat-mic,
+.chat-popup__form .chat-tts {
+    flex-shrink: 0;
+    background: #f0f0f5;
+    color: #666;
+}
+
+.chat-popup__form .chat-mic:hover,
+.chat-popup__form .chat-tts:hover {
+    background: #e4e4ea;
+}
+
+.chat-popup__form .chat-mic--listening {
+    background: #e5484d;
+    color: #fff;
+    animation: chatMicPulse 1s ease-in-out infinite;
+}
+
+.chat-popup__form .chat-tts--on {
+    background: #6c63ff;
+    color: #fff;
+}
+
+.chat-popup__form .chat-tts--on:hover {
+    background: #5a52e0;
+}
+
+@keyframes chatMicPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(229, 72, 77, 0.35); }
+    50% { box-shadow: 0 0 0 7px rgba(229, 72, 77, 0); }
+}
+
 
 
 @media (max-width: 480px) {
