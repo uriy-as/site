@@ -405,7 +405,7 @@ if (form && modal && modalClose) {
             return r;
         }
 
-        function doStart() {
+        function reallyStart() {
             if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch(e) {} }
             // свежий объект на каждый старт — лечит InvalidStateError «зависшего» распознавания
             if (rec) { try { rec.onend = null; rec.onerror = null; rec.abort(); } catch(e) {} }
@@ -437,6 +437,32 @@ if (form && modal && modalClose) {
                     showMicError('Микрофон не отвечает. Хронология: ' + (voiceEvents.length ? voiceEvents.join(' → ') : 'событий нет') + '. Проверьте: значок 🔒 → «Микрофон» → «Разрешить»; микрофон не отключён в системе и не занят другой программой. Ответьте этой строкой — по ней пойму причину.');
                 }
             }, 8000);
+        }
+
+        function doStart() {
+            input.placeholder = (window.currentLang === 'en') ? 'Starting microphone...' : 'Запуск микрофона...';
+            // 1) статус разрешения — только данные для хронологии
+            var permQ = (navigator.permissions && navigator.permissions.query)
+                ? navigator.permissions.query({ name: 'microphone' })
+                : Promise.resolve(null);
+            permQ.then(function(st) {
+                vlog('perm=' + (st ? st.state : 'n/a'));
+                if (st && st.state === 'granted') { reallyStart(); return; }
+                // 2) при prompt/denied — явный запрос микрофона (покажет системный запрос)
+                if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                    navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream) {
+                        vlog('getUserMedia OK');
+                        stream.getTracks().forEach(function(t) { try { t.stop(); } catch(e) {} });
+                        reallyStart();
+                    }).catch(function(err) {
+                        micReset();
+                        vlog('getUserMedia ERR: ' + (err && err.name));
+                        showMicError('Браузер не даёт доступ к микрофону (' + (err && err.name) + '). Нажмите значок 🔒 рядом с адресом → «Микрофон» → «Разрешить» → обновите страницу и повторите.');
+                    });
+                } else {
+                    reallyStart();
+                }
+            }).catch(function() { reallyStart(); });
         }
 
         micBtn.addEventListener('click', function() {
