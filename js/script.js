@@ -359,6 +359,7 @@ if (form && modal && modalClose) {
             r.onstart = function() {
                 clearWatchdog();
                 listening = true;
+                console.log('[chat-voice] onstart OK — запись идёт');
                 micBtn.classList.add('chat-mic--listening');
                 input.placeholder = (window.currentLang === 'en') ? 'Listening...' : 'Говорите...';
             };
@@ -372,6 +373,7 @@ if (form && modal && modalClose) {
             r.onerror = function(e) {
                 micReset();
                 var err = (e && e.error) || '';
+                console.log('[chat-voice] onerror: ' + err);
                 if (err && err !== 'no-speech' && err !== 'aborted') {
                     var msg = (window.currentLang === 'en')
                         ? 'Microphone error: ' + err + '. Check browser permissions.'
@@ -381,6 +383,7 @@ if (form && modal && modalClose) {
                 }
             };
             r.onend = function() {
+                console.log('[chat-voice] onend, текст="' + input.value.trim().slice(0, 40) + '"');
                 micReset();
                 var msg = input.value.trim();
                 input.value = '';
@@ -402,26 +405,29 @@ if (form && modal && modalClose) {
             input.placeholder = (window.currentLang === 'en') ? 'Starting microphone...' : 'Запуск микрофона...';
             rec = createRec();
             try {
+                console.log('[chat-voice] rec.start() вызван, lang=' + rec.lang);
                 rec.start();
             } catch(err) {
                 micReset();
                 // одна повторная попытка со свежим объектом
                 try {
                     rec = createRec();
+                    console.log('[chat-voice] retry start после ошибки ' + (err && err.name));
                     rec.start();
                 } catch(err2) {
                     showMicError('Микрофон не запустился (' + (err2 && err2.name ? err2.name : 'Unknown') + '). Попробуйте ещё раз.');
                 }
             }
-            // «часы»: onstart не пришёл за 4 сек = старт завис (обычно нет разрешения)
+            // «часы»: onstart не пришёл = старт завис
             clearWatchdog();
             startWatchdog = setTimeout(function() {
                 if (!listening) {
                     try { if (rec) rec.abort(); } catch(e) {}
                     micReset();
-                    showMicError('Микрофон не отвечает. Проверьте доступ: значок 🔒 рядом с адресом → «Микрофон» → «Разрешить», затем обновите страницу.');
+                    console.log('[chat-voice] TIMEOUT: onstart не пришёл. navigator.mediaDevices=' + !!navigator.mediaDevices + ', secure=' + window.isSecureContext);
+                    showMicError('Микрофон не отвечает. Проверьте: (1) значок 🔒 → «Микрофон» → «Разрешить»; (2) микрофон не отключён в системе и не занят другой программой. Если не помогло — нажмите F12 → вкладка «Console» → нажмите микрофон и скопируйте красные строки сюда.');
                 }
-            }, 4000);
+            }, 8000);
         }
 
         micBtn.addEventListener('click', function() {
