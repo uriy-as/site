@@ -330,7 +330,7 @@ if (form && modal && modalClose) {
         micBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>';
         form.insertBefore(micBtn, input);
 
-        var rec = new SR();
+        var rec = null;
         var listening = false;
 
         function micReset() {
@@ -339,51 +339,71 @@ if (form && modal && modalClose) {
             input.placeholder = origPlaceholder;
         }
 
-        rec.interimResults = true;
-        rec.maxAlternatives = 1;
-        rec.onstart = function() {
-            listening = true;
-            micBtn.classList.add('chat-mic--listening');
-            input.placeholder = (window.currentLang === 'en') ? 'Listening...' : 'Говорите...';
-        };
-        rec.onresult = function(e) {
-            var text = '';
-            for (var i = e.resultIndex; i < e.results.length; i++) {
-                text += e.results[i][0].transcript;
-            }
-            input.value = text;
-        };
-        rec.onerror = function(e) {
-            micReset();
-            var err = (e && e.error) || '';
-            if (err && err !== 'no-speech' && err !== 'aborted') {
-                var msg = (window.currentLang === 'en')
-                    ? 'Microphone error: ' + err + '. Check browser permissions.'
-                    : 'Ошибка микрофона: ' + err + '. Проверьте разрешение браузера на микрофон.';
-                body.insertAdjacentHTML('beforeend', '<div class="chat-msg chat-msg--bot" style="font-size:0.85rem;">' + escapeHtml(msg) + '</div>');
-                body.scrollTop = body.scrollHeight;
-            }
-        };
-        rec.onend = function() {
-            micReset();
-            var msg = input.value.trim();
-            input.value = '';
-            if (msg && !pending) {
-                pending = true;
-                input.disabled = true;
-                sendMessage(msg);
-            }
-        };
+        function showMicError(errName) {
+            body.insertAdjacentHTML('beforeend', '<div class="chat-msg chat-msg--bot" style="font-size:0.85rem;">' + escapeHtml('Микрофон не запустился (' + errName + '). Попробуйте ещё раз.') + '</div>');
+            body.scrollTop = body.scrollHeight;
+        }
+
+        function createRec() {
+            var r = new SR();
+            r.interimResults = true;
+            r.maxAlternatives = 1;
+            r.lang = voiceLang();
+            r.onstart = function() {
+                listening = true;
+                micBtn.classList.add('chat-mic--listening');
+                input.placeholder = (window.currentLang === 'en') ? 'Listening...' : 'Говорите...';
+            };
+            r.onresult = function(e) {
+                var text = '';
+                for (var i = e.resultIndex; i < e.results.length; i++) {
+                    text += e.results[i][0].transcript;
+                }
+                input.value = text;
+            };
+            r.onerror = function(e) {
+                micReset();
+                var err = (e && e.error) || '';
+                if (err && err !== 'no-speech' && err !== 'aborted') {
+                    var msg = (window.currentLang === 'en')
+                        ? 'Microphone error: ' + err + '. Check browser permissions.'
+                        : 'Ошибка микрофона: ' + err + '. Проверьте разрешение браузера на микрофон.';
+                    body.insertAdjacentHTML('beforeend', '<div class="chat-msg chat-msg--bot" style="font-size:0.85rem;">' + escapeHtml(msg) + '</div>');
+                    body.scrollTop = body.scrollHeight;
+                }
+            };
+            r.onend = function() {
+                micReset();
+                var msg = input.value.trim();
+                input.value = '';
+                if (msg && !pending) {
+                    pending = true;
+                    input.disabled = true;
+                    sendMessage(msg);
+                }
+            };
+            return r;
+        }
+
         micBtn.addEventListener('click', function() {
-            if (listening) { try { rec.stop(); } catch(e) {} return; }
+            if (listening && rec) { try { rec.stop(); } catch(e) {} return; }
             if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch(e) {} }
-            rec.lang = voiceLang();
+            // свежий объект на каждый старт — лечит InvalidStateError «зависшего» распознавания
+            if (rec) { try { rec.onend = null; rec.onerror = null; rec.abort(); } catch(e) {} }
+            listening = false;
             input.value = '';
+            rec = createRec();
             try {
                 rec.start();
             } catch(err) {
-                body.insertAdjacentHTML('beforeend', '<div class="chat-msg chat-msg--bot" style="font-size:0.85rem;">' + escapeHtml('Микрофон не запустился (' + (err && err.name ? err.name : err) + '). Попробуйте обновить страницу.') + '</div>');
-                body.scrollTop = body.scrollHeight;
+                micReset();
+                // одна повторная попытка со свежим объектом
+                try {
+                    rec = createRec();
+                    rec.start();
+                } catch(err2) {
+                    showMicError(err2 && err2.name ? err2.name : 'Unknown');
+                }
             }
         });
     }
