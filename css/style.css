@@ -1404,6 +1404,7 @@ body {
     .chat-widget {
         bottom: 16px;
         right: 16px;
+        z-index: 1001;
     }
     .chat-popup {
         width: calc(100vw - 32px);
@@ -1415,6 +1416,17 @@ body {
     .lang-widget {
         bottom: 80px;
         left: 16px;
+    }
+    .lang-widget.lang-widget--hidden {
+        display: none;
+    }
+    .chat-popup__form {
+        gap: 6px;
+        padding: 10px 12px;
+    }
+    .chat-popup__form button {
+        width: 36px;
+        height: 36px;
     }
     .lang-btn-floating {
         width: 48px;

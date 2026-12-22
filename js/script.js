@@ -175,6 +175,8 @@ if (form && modal && modalClose) {
     btn.addEventListener('click', () => {
         var isOpen = popup.classList.contains('chat-popup--open');
         popup.classList.toggle('chat-popup--open');
+        var langW = document.querySelector('.lang-widget');
+        if (langW) langW.classList.toggle('lang-widget--hidden', !isOpen);
         if (!isOpen && !greetingTimer && !body.querySelector('.chat-msg--greeting')) {
             greetingTimer = setTimeout(addGreeting, 7000);
         }
@@ -186,6 +188,8 @@ if (form && modal && modalClose) {
 
     close.addEventListener('click', function() {
         popup.classList.remove('chat-popup--open');
+        var langW = document.querySelector('.lang-widget');
+        if (langW) langW.classList.remove('lang-widget--hidden');
         if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch(e) {} }
     });
 
