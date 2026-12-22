@@ -349,7 +349,17 @@ if (form && modal && modalClose) {
             }
             input.value = text;
         };
-        rec.onerror = function() { micReset(); };
+        rec.onerror = function(e) {
+            micReset();
+            var err = (e && e.error) || '';
+            if (err && err !== 'no-speech' && err !== 'aborted') {
+                var msg = (window.currentLang === 'en')
+                    ? 'Microphone error: ' + err + '. Check browser permissions.'
+                    : 'Ошибка микрофона: ' + err + '. Проверьте разрешение браузера на микрофон.';
+                body.insertAdjacentHTML('beforeend', '<div class="chat-msg chat-msg--bot" style="font-size:0.85rem;">' + escapeHtml(msg) + '</div>');
+                body.scrollTop = body.scrollHeight;
+            }
+        };
         rec.onend = function() {
             micReset();
             var msg = input.value.trim();
@@ -362,10 +372,15 @@ if (form && modal && modalClose) {
         };
         micBtn.addEventListener('click', function() {
             if (listening) { try { rec.stop(); } catch(e) {} return; }
-            if (window.speechSynthesis) window.speechSynthesis.cancel();
+            if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch(e) {} }
             rec.lang = voiceLang();
             input.value = '';
-            try { rec.start(); } catch(e) {}
+            try {
+                rec.start();
+            } catch(err) {
+                body.insertAdjacentHTML('beforeend', '<div class="chat-msg chat-msg--bot" style="font-size:0.85rem;">' + escapeHtml('Микрофон не запустился (' + (err && err.name ? err.name : err) + '). Попробуйте обновить страницу.') + '</div>');
+                body.scrollTop = body.scrollHeight;
+            }
         });
     }
 

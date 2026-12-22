@@ -1328,6 +1328,8 @@ body {
 
 .chat-popup__form input {
     flex: 1;
+    min-width: 0;
+    width: 100%;
     border: 1px solid #ddd;
     border-radius: 24px;
     padding: 10px 16px;
