@@ -332,6 +332,13 @@ if (form && modal && modalClose) {
 
         var rec = null;
         var listening = false;
+        var voiceEvents = [];
+
+        function vlog(ev) {
+            voiceEvents.push(ev);
+            if (voiceEvents.length > 10) voiceEvents.shift();
+            console.log('[chat-voice] ' + ev);
+        }
 
         function micReset() {
             clearWatchdog();
@@ -356,10 +363,12 @@ if (form && modal && modalClose) {
             r.interimResults = true;
             r.maxAlternatives = 1;
             r.lang = voiceLang();
+            // явно принудительно удаённый сервис (на случай on-device по умолчанию в новых Chrome)
+            try { if ('processLocally' in r) r.processLocally = false; } catch(e) {}
             r.onstart = function() {
                 clearWatchdog();
                 listening = true;
-                console.log('[chat-voice] onstart OK — запись идёт');
+                vlog('onstart OK — запись идёт');
                 micBtn.classList.add('chat-mic--listening');
                 input.placeholder = (window.currentLang === 'en') ? 'Listening...' : 'Говорите...';
             };
@@ -373,7 +382,7 @@ if (form && modal && modalClose) {
             r.onerror = function(e) {
                 micReset();
                 var err = (e && e.error) || '';
-                console.log('[chat-voice] onerror: ' + err);
+                vlog('onerror: ' + err);
                 if (err && err !== 'no-speech' && err !== 'aborted') {
                     var msg = (window.currentLang === 'en')
                         ? 'Microphone error: ' + err + '. Check browser permissions.'
@@ -383,7 +392,7 @@ if (form && modal && modalClose) {
                 }
             };
             r.onend = function() {
-                console.log('[chat-voice] onend, текст="' + input.value.trim().slice(0, 40) + '"');
+                vlog('onend, текст="' + input.value.trim().slice(0, 40) + '"');
                 micReset();
                 var msg = input.value.trim();
                 input.value = '';
