@@ -209,6 +209,9 @@ if (form && modal && modalClose) {
         typingEl.innerHTML = '<em>Печатает...</em>';
         body.appendChild(typingEl);
         body.scrollTop = body.scrollHeight;
+        // Первый запрос всегда с контекстом: подставляем приветствие в историю,
+        // иначе бэкенд считает сообщение «началом диалога» и бот отвечает приветствием
+        if (!chatHistory.length) chatHistory.push({ role: 'assistant', text: getGreeting() });
         var ac = new AbortController();
         var timeout = retries > 0 ? 25000 : 15000;
         setTimeout(function() { ac.abort(); }, timeout);
