@@ -194,6 +194,7 @@ if (form && modal && modalClose) {
     });
 
     var pending = false;
+    var chatHistory = []; // память диалога: {role:'user'|'assistant', text} — уходит на /api/chat
 
     function sendMessage(msg, retries) {
         if (!msg) return;
@@ -214,12 +215,17 @@ if (form && modal && modalClose) {
         fetch('https://astap.pythonanywhere.com/api/chat', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ message: msg, lang: window.currentLang || 'ru' }),
+            body: JSON.stringify({ message: msg, lang: window.currentLang || 'ru', history: chatHistory.slice(-6) }),
             mode: 'cors',
             signal: ac.signal
         }).then(function(r) { return r.json(); }).then(function(data) {
             typingEl.innerHTML = escapeHtml(data.reply);
             speak(data.reply);
+            if (data.reply) {
+                chatHistory.push({ role: 'user', text: msg });
+                chatHistory.push({ role: 'assistant', text: data.reply });
+                if (chatHistory.length > 12) chatHistory = chatHistory.slice(-12);
+            }
             pending = false;
             input.disabled = false;
             input.focus();

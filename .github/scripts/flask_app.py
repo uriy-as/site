@@ -255,6 +255,8 @@ SYSTEM_PROMPT = """Ты — сотрудник веб-студии WebStudio (ur
 
 КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО перечислять услуги в первом сообщении. Если клиент написал «привет», «здравствуйте», «добрый день» или аналогичное — твой первый ответ должен быть только приветствием и вопросом, чем помочь. Например: «Здравствуйте! Я консультант WebStudio. Чем могу помочь? Расскажите, что вас интересует.»
 
+Поздоровайся и представься РОВНО ОДИН РАЗ — только в самом первом ответе диалога. В последующих ответах НЕ НАЧИНАЙ с приветствия и НЕ ПОВТОРЯЙ «Здравствуйте! Я консультант WebStudio» — отвечай сразу по сути вопроса. Если в истории диалога видно, что приветствие уже было — повторное приветствие запрещено полностью.
+
 Перечисляй услуги списком только если клиент явно спросил «что вы предлагаете» или «какие у вас услуги». В остальных случаях сначала выясни потребность, задай уточняющие вопросы.
 
 Для справки — услуги студии:
@@ -276,6 +278,8 @@ SYSTEM_PROMPT = """Ты — сотрудник веб-студии WebStudio (ur
 SYSTEM_PROMPT_EN = """You work at WebStudio (uriy-as.org). Chat naturally and freely — like a real person. Answer in English. Your job is to have a conversation, help choose a service, and share pricing info.
 
 IMPORTANT: Don't list all services at once. First greet the client, ask what they need. Only list services if they explicitly ask "what do you offer" or "what services do you have".
+
+Greet and introduce yourself exactly ONCE — only in the very first reply of the conversation. Never start later replies with a greeting and never repeat "Hello! I'm the WebStudio consultant" — answer the question directly. If the dialogue history shows the greeting was already said, do not greet again.
 
 Here's what the studio offers:
 
@@ -1104,7 +1108,21 @@ def chat():
         return jsonify({'reply': 'Пожалуйста, напишите сообщение.'})
     if len(message) > 4000:
         return jsonify({'reply': 'Сообщение слишком длинное.'})
-    reply = ask_ai(message, lang)
+    # История диалога с клиента: [{role:'user'|'assistant', text}] — чтобы бот не повторял приветствие
+    history = data.get('history') or []
+    if not isinstance(history, list):
+        history = []
+    clean = []
+    for h in history[-6:]:
+        if not isinstance(h, dict):
+            continue
+        t = h.get('text') or h.get('content') or ''
+        if not isinstance(t, str):
+            continue
+        t = t.strip()[:600]
+        if t:
+            clean.append({'role': 'assistant' if h.get('role') == 'assistant' else 'user', 'text': t})
+    reply = ask_ai(message, lang, clean)
     return jsonify({'reply': reply})
 
 @app.route('/api/diag')
@@ -1126,14 +1144,22 @@ def diag():
 
 
 
-def _cohere_call(model, api, prompt):
-    """Один вызов Cohere. api='v1' -> /v1/chat (message), api='v2' -> /v2/chat (messages)."""
+def _cohere_call(model, api, prompt, history=None):
+    """Один вызов Cohere. api='v1' -> /v1/chat (message + chat_history), api='v2' -> /v2/chat (messages)."""
+    hist = history or []
     if api == 'v2':
         url = 'https://api.cohere.com/v2/chat'
-        body = {'model': model, 'messages': [{'role': 'user', 'content': prompt}], 'temperature': 0.3}
+        msgs = [{'role': ('assistant' if h.get('role') == 'assistant' else 'user'),
+                 'content': h.get('text', '')} for h in hist]
+        msgs.append({'role': 'user', 'content': prompt})
+        body = {'model': model, 'messages': msgs, 'temperature': 0.3}
     else:
         url = 'https://api.cohere.com/v1/chat'
         body = {'model': model, 'message': prompt, 'temperature': 0.3}
+        if hist:
+            body['chat_history'] = [
+                {'role': ('CHATBOT' if h.get('role') == 'assistant' else 'USER'),
+                 'message': h.get('text', '')} for h in hist]
     r = requests.post(url, json=body,
                       headers={'Authorization': f'Bearer {COHERE_API_KEY}'}, timeout=30)
     if r.status_code != 200:
@@ -1148,7 +1174,7 @@ def _cohere_call(model, api, prompt):
     return data.get('text') or None
 
 
-def _cohere_ask(prompt):
+def _cohere_ask(prompt, history=None):
     """Перебирает модели/эндпоинты. Возвращает (текст, модель, ошибка)."""
     last_err = ''
     models = list(COHERE_MODELS)
@@ -1158,7 +1184,7 @@ def _cohere_ask(prompt):
             break
     for model, api in models:
         try:
-            txt = _cohere_call(model, api, prompt)
+            txt = _cohere_call(model, api, prompt, history)
             if txt:
                 return txt, model, ''
         except Exception as e:
@@ -1166,9 +1192,9 @@ def _cohere_ask(prompt):
     return None, '', last_err
 
 
-def ask_cohere(text):
+def ask_cohere(text, history=None):
     global COHERE_MODEL
-    txt, model, err = _cohere_ask(f'{SYSTEM_PROMPT}\n\nВопрос клиента: {text}')
+    txt, model, err = _cohere_ask(f'{SYSTEM_PROMPT}\n\nВопрос клиента: {text}', history)
     if txt and model:
         COHERE_MODEL = model
         return txt
@@ -1179,9 +1205,9 @@ def ask_cohere(text):
             pass
     return None
 
-def ask_cohere_en(text):
+def ask_cohere_en(text, history=None):
     global COHERE_MODEL
-    txt, model, err = _cohere_ask(f'{SYSTEM_PROMPT_EN}\n\nClient question: {text}')
+    txt, model, err = _cohere_ask(f'{SYSTEM_PROMPT_EN}\n\nClient question: {text}', history)
     if txt and model:
         COHERE_MODEL = model
         return txt
@@ -1192,8 +1218,15 @@ def ask_cohere_en(text):
             pass
     return None
 
-def ask_hf(text):
-    prompt = f"""{SYSTEM_PROMPT}\n\nВопрос клиента: {text}\n\nОтветь на вопрос клиента кратко, по-русски."""
+def ask_hf(text, history=None):
+    hist = ''
+    if history:
+        lines = []
+        for h in history[-4:]:
+            who = 'Клиент' if h.get('role') == 'user' else 'Консультант'
+            lines.append(f'{who}: {h.get("text", "")}')
+        hist = 'Предыдущий диалог (для контекста, приветствие уже было):\n' + '\n'.join(lines) + '\n\n'
+    prompt = f"""{SYSTEM_PROMPT}\n\n{hist}Вопрос клиента: {text}\n\nОтветь на вопрос клиента кратко, по-русски."""
     headers = {}
     hf_token = os.environ.get('HF_API_TOKEN', '')
     if hf_token:
@@ -1240,16 +1273,16 @@ def ask_hf(text):
                 continue
     return None
 
-def ask_ai(text, lang='ru'):
+def ask_ai(text, lang='ru', history=None):
     if lang == 'en':
-        reply = ask_cohere_en(text)
+        reply = ask_cohere_en(text, history)
         if reply:
             return reply
     else:
-        reply = ask_cohere(text)
+        reply = ask_cohere(text, history)
         if reply:
             return reply
-    reply = ask_hf(text)
+    reply = ask_hf(text, history)
     if reply:
         return reply
     if lang == 'en':
