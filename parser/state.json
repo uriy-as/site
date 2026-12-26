@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T14:58:08+00:00",
+  "updated": "2026-12-26T14:31:47+00:00",
   "sources": {
     "Zharkov.dev": {
       "prices": [
@@ -52,7 +52,7 @@
           "raw": "$20"
         }
       ],
-      "checked_at": "2026-12-25T14:57:54+00:00",
+      "checked_at": "2026-12-26T14:20:59+00:00",
       "url": "https://zharkov.dev/services/telegram-bots"
     },
     "MaxWeb": {
@@ -106,7 +106,7 @@
           "raw": "5 000 ₴"
         }
       ],
-      "checked_at": "2026-12-25T14:57:58+00:00",
+      "checked_at": "2026-12-26T14:21:02+00:00",
       "url": "https://maxweb.com.ua/price"
     },
     "Web-Lift": {
@@ -280,7 +280,7 @@
           "raw": "2 500 грн"
         }
       ],
-      "checked_at": "2026-12-25T14:58:04+00:00",
+      "checked_at": "2026-12-26T14:28:10+00:00",
       "url": "https://sudus.team/ru/prices"
     },
     "Web24": {
